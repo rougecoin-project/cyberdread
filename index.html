@@ -7,31 +7,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
     <title>CyberDread — {Dread_OS}</title>
-    <meta name="description" content="{Dread_OS} — a cyberpunk desktop in your browser. Music, projects, a working terminal, and live data from RougeChain, the post-quantum Layer 1 behind RougeCoin (XRGE).">
-    <link rel="canonical" href="https://cyberdread.xyz/">
+    <meta name="description" content="{Dread_OS} — a cyberpunk desktop in your browser. Games, music, a working terminal, and RougeChain, the post-quantum Layer 1 (mainnet live), with live network stats and XRGE market data.">
+    <link rel="canonical" href="https://cyberdreadx.dev/">
+    <link rel="alternate" hreflang="en" href="https://cyberdreadx.dev/?lang=en">
+    <link rel="alternate" hreflang="ru" href="https://cyberdreadx.dev/?lang=ru">
+    <link rel="alternate" hreflang="x-default" href="https://cyberdreadx.dev/">
     <meta name="theme-color" content="#00ffff">
     <meta name="color-scheme" content="dark">
 
     <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="assets/img/rougecoin-icon.png">
+    <link rel="apple-touch-icon" href="assets/img/pwa/icon-180.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="apple-mobile-web-app-title" content="Dread_OS">
 
     <!-- Open Graph / Twitter so links unfurl instead of showing a bare URL -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{Dread_OS}">
     <meta property="og:title" content="CyberDread — {Dread_OS}">
-    <meta property="og:description" content="A cyberpunk desktop in your browser. Music, a working terminal, and live data from RougeChain, the post-quantum Layer 1 behind XRGE.">
-    <meta property="og:url" content="https://cyberdread.xyz/">
-    <meta property="og:image" content="https://cyberdread.xyz/assets/img/background.png">
+    <meta property="og:description" content="A cyberpunk desktop in your browser. Music, projects, a working terminal, and RougeChain, the post-quantum Layer 1, live.">
+    <meta property="og:url" content="https://cyberdreadx.dev/">
+    <meta property="og:image" content="https://cyberdreadx.dev/assets/img/background.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CyberDread — {Dread_OS}">
-    <meta name="twitter:description" content="A cyberpunk desktop in your browser. Music, a working terminal, and live data from RougeChain, the post-quantum Layer 1 behind XRGE.">
-    <meta name="twitter:image" content="https://cyberdread.xyz/assets/img/background.png">
+    <meta name="twitter:description" content="A cyberpunk desktop in your browser. Music, projects, a working terminal, and RougeChain, the post-quantum Layer 1, live.">
+    <meta name="twitter:image" content="https://cyberdreadx.dev/assets/img/background.png">
 
-    <link rel="preload" as="image" href="assets/img/background.png">
+    <link rel="preload" as="image" href="assets/img/wallpaper-neon.jpg">
+    <link rel="preload" href="assets/fonts/chakra-petch-600-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/os.css">
+    <link rel="stylesheet" href="css/netrun.css">
+    <link rel="stylesheet" href="css/touch.css">
     <link rel="preconnect" href="https://api.dexscreener.com" crossorigin>
     <link rel="preconnect" href="https://api.geckoterminal.com" crossorigin>
     <link rel="preconnect" href="https://api.rougechain.io" crossorigin>
+
+    <!-- A visitor who will get Russian sees nothing until it is applied, so
+         English never flashes first (js/i18n/i18n.js decides for real and
+         lifts this; the timer is a safety net if scripts fail). -->
+    <style>.i18n-pending body { visibility: hidden; }</style>
+    <script>
+        try {
+            var q = new URLSearchParams(location.search).get('lang');
+            var pick = (q || localStorage.getItem('dc-lang') || (navigator.languages || [navigator.language]).join(',')).slice(0, 2).toLowerCase();
+            if (pick === 'ru') {
+                document.documentElement.lang = 'ru';
+                document.documentElement.classList.add('i18n-pending');
+                setTimeout(function () { document.documentElement.classList.remove('i18n-pending'); }, 4000);
+            }
+        } catch (e) { /* storage blocked: English until the module decides */ }
+    </script>
 
     <!-- No CDN scripts. This used to pull web3.js 1.8.0 and WalletConnect v1
          (a bridge network shut down in 2023, and never actually called). -->
@@ -54,21 +79,6 @@
         <symbol id="i-droplet" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3s6 6.3 6 10.5a6 6 0 0 1-12 0C6 9.3 12 3 12 3Z"/></symbol>
         <symbol id="i-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1Zm-4 6H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
         <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6l-8-3Z"/></symbol>
-        <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 3h3.1l-6.8 7.8L21.8 21h-6.2l-4.9-6.4L5.1 21H2l7.3-8.3L1.9 3h6.4l4.4 5.8L17.5 3Zm-1.1 16.2h1.7L7.7 4.7H5.9l10.5 14.5Z"/></symbol>
-        <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M19.3 5.4A16.9 16.9 0 0 0 15.1 4l-.3.5a12.6 12.6 0 0 1 3.7 1.9A13 13 0 0 0 12 5a13 13 0 0 0-6.5 1.4 12.6 12.6 0 0 1 3.7-1.9L8.9 4a16.9 16.9 0 0 0-4.2 1.4C2.1 9.3 1.4 13 1.7 16.7A17 17 0 0 0 6.9 19l1-1.6a11 11 0 0 1-1.8-.9l.4-.3a12.1 12.1 0 0 0 10.9 0l.4.3a11 11 0 0 1-1.8.9l1 1.6a17 17 0 0 0 5.2-2.3c.4-4.3-.7-7.9-2.9-11.3ZM8.6 14.6c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.8 0c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></symbol>
-        <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7 1 .7 2v2.9c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></symbol>
-        <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v14h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4V4Zm8 1v14"/></symbol>
-        <symbol id="i-chain" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m12 2 8 4.5v9L12 20l-8-4.5v-9L12 2Zm0 0v18m8-13.5L4 15.5m16 0L4 6.5"/></symbol>
-        <symbol id="i-message" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1Z"/></symbol>
-        <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 6h18v12H3V6Zm0 0 9 7 9-7"/></symbol>
-        <symbol id="i-photo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 5h18v14H3V5Zm0 11 5-5 4 4 3-3 6 6M8.5 9.5h.01"/></symbol>
-        <symbol id="i-note" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 18V5l11-2v13M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm11-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></symbol>
-        <symbol id="i-bridge" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2 16h20M4 16v-4m16 4v-4M2 12a10 10 0 0 1 20 0M9 16v-3m6 3v-3"/></symbol>
-        <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
-        <symbol id="i-robot" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 9h14v10H5V9Zm7-5v5M9 13h.01M15 13h.01M9 16.5h6M2 12v3m20-3v3"/></symbol>
-        <symbol id="i-server" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 4h18v6H3V4Zm0 10h18v6H3v-6ZM7 7h.01M7 17h.01"/></symbol>
-        <symbol id="i-puzzle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M10 3h4v2.5a1.5 1.5 0 1 0 3 0V3h4v4h-2.5a1.5 1.5 0 1 0 0 3H21v4h-2.5a1.5 1.5 0 1 0 0 3H21v4h-4v-2.5a1.5 1.5 0 1 0-3 0V21h-4v-4H6.5a1.5 1.5 0 1 1 0-3H10v-4H6.5a1.5 1.5 0 1 1 0-3H10V3Z"/></symbol>
-        <symbol id="i-gamepad" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 12H3m2-2v4m10-1h.01M18 11h.01M8.5 7h7a5.5 5.5 0 0 1 5.4 6.5l-.6 3A3 3 0 0 1 15.6 18l-1.1-1.5h-5L8.4 18a3 3 0 0 1-5.2-1.5l-.6-3A5.5 5.5 0 0 1 8.5 7Z"/></symbol>
         <symbol id="i-users" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M16 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-4A4.5 4.5 0 0 0 3 18.5V20M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM21 20v-1.5a4.5 4.5 0 0 0-3.4-4.4M15.5 3.1a4 4 0 0 1 0 7.8"/></symbol>
     </svg>
 
@@ -87,56 +97,72 @@
     <!-- Boot screen -->
     <div id="powerUpScreen" class="power-up-screen">
         <div class="power-up-content">
-            <p class="power-up-title">INITIALIZING {Dread_OS}...</p>
+            <p class="power-up-title" data-i18n="ui.boot.title">INITIALIZING {Dread_OS}...</p>
             <div class="loading-bar"></div>
             <pre class="bios-text"></pre>
-            <button id="startButton" type="button" onclick="startSystem()">Start System</button>
+            <button id="startButton" type="button" onclick="startSystem()" data-i18n="ui.boot.start">Start System</button>
         </div>
     </div>
 
     <div class="desktop">
         <header class="taskbar">
-            <button type="button" class="start-menu" onclick="toggleStartMenu()" aria-expanded="false" aria-controls="startMenu">Start</button>
+            <button type="button" class="start-menu" onclick="toggleStartMenu()" aria-expanded="false" aria-controls="startMenu"><span class="start-mark" aria-hidden="true"></span><span class="start-text" data-i18n="ui.taskbar.start">Start</span></button>
 
-            <nav class="start-menu-dropdown" id="startMenu" aria-label="Start menu">
+            <nav class="start-menu-dropdown" id="startMenu" aria-label="Start menu" data-i18n-attr="aria-label:ui.taskbar.startMenu">
+                <div class="start-menu-user">
+                    <span class="start-avatar" aria-hidden="true">CD</span>
+                    <span class="start-who"><strong>cyberdread</strong><small data-i18n="ui.taskbar.user">netrunner · {Dread_OS}</small></span>
+                </div>
                 <div class="start-menu-section">
                     <div class="start-menu-music">
                         <img src="assets/img/music-icon.png" alt="" width="24" height="24">
                         <div class="music-controls">
-                            <button type="button" onclick="previousTrack()" aria-label="Previous track">⏮</button>
-                            <button type="button" onclick="togglePlay()" data-play-toggle aria-label="Play">▶</button>
-                            <button type="button" onclick="nextTrack()" aria-label="Next track">⏭</button>
+                            <button type="button" onclick="previousTrack()" aria-label="Previous track" data-i18n-attr="aria-label:ui.music.previous">⏮</button>
+                            <button type="button" onclick="togglePlay()" data-play-toggle aria-label="Play" data-i18n-attr="aria-label:ui.music.play">▶</button>
+                            <button type="button" onclick="nextTrack()" aria-label="Next track" data-i18n-attr="aria-label:ui.music.next">⏭</button>
                         </div>
                         <div class="music-info">
-                            <span class="marquee" data-song-title>No track playing</span>
+                            <span class="marquee" data-song-title data-i18n="ui.music.noTrack">No track playing</span>
                         </div>
                     </div>
                 </div>
                 <div class="start-menu-divider"></div>
+                <button type="button" class="start-menu-item" onclick="openProjects()">
+                    <img src="assets/img/projects-icon.svg" alt="" width="20" height="20"> <span data-i18n="ui.apps.projects">Projects</span>
+                </button>
                 <button type="button" class="start-menu-item" onclick="openExplorer()">
-                    <img src="assets/img/folder-icon.png" alt="" width="20" height="20"> Files
+                    <img src="assets/img/folder-icon.png" alt="" width="20" height="20"> <span data-i18n="ui.apps.files">Files</span>
                 </button>
                 <button type="button" class="start-menu-item" onclick="openTerminal()">
                     <img src="assets/img/file-icon.png" alt="" width="20" height="20"> term.exe
+                </button>
+                <button type="button" class="start-menu-item" onclick="openNetrun()">
+                    <img src="assets/img/netrun-icon.svg" alt="" width="20" height="20"> netrun.exe
                 </button>
                 <button type="button" class="start-menu-item" onclick="showAccessModal()">
                     <img src="assets/img/file-icon.png" alt="" width="20" height="20"> access.exe
                 </button>
                 <button type="button" class="start-menu-item" onclick="openRougeCoin()">
-                    <img src="assets/img/rougecoin-icon.png" alt="" width="20" height="20"> RougeCoin
+                    <img src="assets/img/rougechain-icon.png" alt="" width="20" height="20"> RougeChain
                 </button>
-                <button type="button" class="start-menu-item" onclick="openRougeChain()">
-                    <svg class="ico start-ico" aria-hidden="true"><use href="#i-chain"/></svg> RougeChain
-                </button>
+                <a class="start-menu-item" href="/dead-circuit/read/" target="_blank" rel="noopener">
+                    <img src="dead-circuit/favicon.svg" alt="" width="20" height="20"> Dead Circuit
+                </a>
+                <a class="start-menu-item" href="https://cyberdreadx.github.io/jarvis-dreados/" target="_blank" rel="noopener">
+                    <img src="assets/img/jarvis-icon.svg" alt="" width="20" height="20"> JARVIS
+                </a>
+                <a class="start-menu-item" href="https://store.rougechain.io/" target="_blank" rel="noopener">
+                    <img src="assets/img/store-icon.svg" alt="" width="20" height="20"> <span data-i18n="ui.apps.store">Store</span>
+                </a>
                 <button type="button" class="start-menu-item" onclick="openSettings()">
-                    <img src="assets/img/settings-icon.png" alt="" width="20" height="20"> Settings
+                    <img src="assets/img/settings-icon.png" alt="" width="20" height="20"> <span data-i18n="ui.apps.settings">Settings</span>
                 </button>
                 <button type="button" class="start-menu-item" onclick="showShutdownModal()">
-                    <img src="assets/img/power-icon.png" alt="" width="20" height="20"> Power
+                    <img src="assets/img/power-icon.png" alt="" width="20" height="20"> <span data-i18n="ui.apps.power">Power</span>
                 </button>
             </nav>
 
-            <div class="os-name">{Dread_OS}</div>
+            <div class="os-name"><span>{</span>Dread_OS<span>}</span></div>
             <div id="taskbarWindows" class="taskbar-windows"></div>
             <div class="taskbar-right">
                 <button type="button" id="taskbarTicker" class="taskbar-ticker">XRGE --</button>
@@ -145,57 +171,83 @@
             </div>
         </header>
 
-        <!-- Desktop icons -->
-        <button type="button" class="icon" style="top: 60px; left: 40px;" onclick="openExplorer()">
-            <img src="assets/img/folder-icon.png" alt="" width="48" height="48">
-            <span class="icon-label">Files</span>
-        </button>
-        <button type="button" class="icon" style="top: 60px; left: 140px;" onclick="openTerminal()">
-            <img src="assets/img/file-icon.png" alt="" width="48" height="48">
-            <span class="icon-label">term.exe</span>
-        </button>
-        <button type="button" class="icon" style="top: 60px; left: 240px;" onclick="toggleMusicPlayer()">
-            <img src="assets/img/music-icon.png" alt="" width="48" height="48">
-            <span class="icon-label">Music</span>
-        </button>
-        <button type="button" class="icon" style="top: 170px; left: 40px;" onclick="openRougeCoin()">
-            <img src="assets/img/rougecoin-icon.png" alt="" width="48" height="48">
-            <span class="icon-label">RougeCoin</span>
-        </button>
-        <button type="button" class="icon" style="top: 170px; left: 140px;" onclick="showAccessModal()">
-            <img src="assets/img/file-icon.png" alt="" width="48" height="48">
-            <span class="icon-label">access.exe</span>
-        </button>
-        <button type="button" class="icon" style="top: 170px; left: 240px;" onclick="openRougeChain()">
-            <svg class="icon-svg" aria-hidden="true"><use href="#i-chain"/></svg>
-            <span class="icon-label">RougeChain</span>
-        </button>
-        <a class="icon" style="top: 280px; left: 40px;" href="https://store.steampowered.com/app/5861490/Gltch_Runner/" target="_blank" rel="noopener noreferrer">
-            <img src="assets/img/gltch-runner.jpg" alt="" width="48" height="48" class="icon-art">
-            <span class="icon-label">Gltch Runner</span>
-        </a>
-        <button type="button" class="icon" style="top: 280px; left: 150px;" onclick="openSettings()">
-            <img src="assets/img/settings-icon.png" alt="" width="48" height="48">
-            <span class="icon-label">Settings</span>
-        </button>
+        <!-- Status widget: a card on the desktop, the lock-screen header on phones -->
+        <section class="home-widget" aria-label="Status" data-i18n-attr="aria-label:ui.home.status">
+            <p class="hw-time" data-home-time>--:--</p>
+            <p class="hw-date" data-home-date></p>
+            <div class="hw-chips">
+                <button type="button" class="hw-chip" data-home-xrge onclick="openRougeCoin()">XRGE --</button>
+                <button type="button" class="hw-chip hw-chain" onclick="openRougeCoin()"><i aria-hidden="true"></i><span data-home-chain>RougeChain</span></button>
+            </div>
+            <!-- Project Spotlight: rendered by js/modules/ui/spotlight.js -->
+            <div class="hw-spot" data-spotlight hidden></div>
+        </section>
+
+        <!-- Desktop icons: a grid, so they line up on every screen -->
+        <nav class="desktop-icons" aria-label="Desktop" data-i18n-attr="aria-label:ui.home.desktop">
+            <button type="button" class="icon" onclick="openProjects()">
+                <img src="assets/img/projects-icon.svg" alt="" width="48" height="48">
+                <span class="icon-label" data-i18n="ui.apps.projects">Projects</span>
+            </button>
+            <button type="button" class="icon" onclick="openExplorer()">
+                <img src="assets/img/folder-icon.png" alt="" width="48" height="48">
+                <span class="icon-label" data-i18n="ui.apps.files">Files</span>
+            </button>
+            <button type="button" class="icon" onclick="openTerminal()">
+                <img src="assets/img/file-icon.png" alt="" width="48" height="48">
+                <span class="icon-label">term.exe</span>
+            </button>
+            <button type="button" class="icon" onclick="toggleMusicPlayer()">
+                <img src="assets/img/music-icon.png" alt="" width="48" height="48">
+                <span class="icon-label" data-i18n="ui.apps.music">Music</span>
+            </button>
+            <button type="button" class="icon" onclick="openRougeCoin()">
+                <img src="assets/img/rougechain-icon.png" alt="" width="48" height="48">
+                <span class="icon-label">RougeChain</span>
+            </button>
+            <button type="button" class="icon" onclick="openNetrun()">
+                <img src="assets/img/netrun-icon.svg" alt="" width="48" height="48">
+                <span class="icon-label">netrun.exe</span>
+            </button>
+            <button type="button" class="icon" onclick="showAccessModal()">
+                <img src="assets/img/file-icon.png" alt="" width="48" height="48">
+                <span class="icon-label">access.exe</span>
+            </button>
+            <button type="button" class="icon" onclick="openSettings()">
+                <img src="assets/img/settings-icon.png" alt="" width="48" height="48">
+                <span class="icon-label" data-i18n="ui.apps.settings">Settings</span>
+            </button>
+            <a class="icon" href="/dead-circuit/read/" target="_blank" rel="noopener">
+                <img src="dead-circuit/favicon.svg" alt="" width="48" height="48">
+                <span class="icon-label">Dead Circuit</span>
+            </a>
+            <a class="icon" href="https://cyberdreadx.github.io/jarvis-dreados/" target="_blank" rel="noopener">
+                <img src="assets/img/jarvis-icon.svg" alt="" width="48" height="48">
+                <span class="icon-label">JARVIS</span>
+            </a>
+            <a class="icon" href="https://store.rougechain.io/" target="_blank" rel="noopener">
+                <img src="assets/img/store-icon.svg" alt="" width="48" height="48">
+                <span class="icon-label" data-i18n="ui.apps.store">Store</span>
+            </a>
+        </nav>
 
         <!-- Access modal -->
-        <div id="accessModal" class="modal" role="dialog" aria-modal="true" aria-label="Encrypted access">
-            <p>Encrypted network access detected. Proceed with decryption sequence?</p>
+        <div id="accessModal" class="modal" role="dialog" aria-modal="true" aria-label="Encrypted access" data-i18n-attr="aria-label:ui.access.label">
+            <p data-i18n="ui.access.text">Encrypted network access detected. Proceed with decryption sequence?</p>
             <p class="binary-text">01000100 01110010 01100101 01100001 01100100</p>
             <div class="modal-buttons">
-                <button type="button" class="modal-button" onclick="handleAccess(true)">DECRYPT</button>
-                <button type="button" class="modal-button" onclick="handleAccess(false)">ABORT</button>
+                <button type="button" class="modal-button" onclick="handleAccess(true)" data-i18n="ui.access.decrypt">DECRYPT</button>
+                <button type="button" class="modal-button" onclick="handleAccess(false)" data-i18n="ui.access.abort">ABORT</button>
             </div>
         </div>
 
         <!-- Terminal -->
-        <section id="terminal" class="app-window terminal-window" style="display: none;" aria-label="Terminal">
+        <section id="terminal" class="app-window terminal-window" style="display: none;" aria-label="Terminal" data-i18n-attr="aria-label:ui.window.terminal">
             <header class="window-header">
                 <span>term.exe — dsh</span>
                 <span class="window-buttons">
-                    <button type="button" onclick="toggleFullScreenWindow('terminal')" aria-label="Maximize">⛶</button>
-                    <button type="button" data-close onclick="closeTerminal()" aria-label="Close">✕</button>
+                    <button type="button" onclick="toggleFullScreenWindow('terminal')" aria-label="Maximize" data-i18n-attr="aria-label:ui.window.maximize">⛶</button>
+                    <button type="button" data-close onclick="closeTerminal()" aria-label="Close" data-i18n-attr="aria-label:ui.window.close">✕</button>
                 </span>
             </header>
             <div class="terminal-body">
@@ -203,155 +255,208 @@
                 <div class="term-input-row">
                     <label for="termInput" class="term-prompt">cyberdread@dread:~$</label>
                     <input id="termInput" class="term-input" type="text" autocomplete="off"
-                           autocapitalize="off" spellcheck="false" aria-label="Terminal input">
+                           autocapitalize="off" spellcheck="false" aria-label="Terminal input" data-i18n-attr="aria-label:ui.window.terminalInput">
                 </div>
             </div>
         </section>
 
-        <!-- Settings -->
-        <section id="settingsPanel" class="app-window settings-window" style="display: none;" aria-label="Settings">
+        <!-- NETRUN: breach-protocol game, live runs on RougeChain (js/modules/games/netrun.js) -->
+        <section id="netrun" class="app-window netrun-window" style="display: none;" aria-label="NETRUN">
             <header class="window-header">
-                <span>Settings</span>
+                <span data-i18n="ui.window.netrun">netrun.exe — breach protocol</span>
                 <span class="window-buttons">
-                    <button type="button" data-close onclick="closeSettings()" aria-label="Close">✕</button>
+                    <button type="button" onclick="toggleFullScreenWindow('netrun')" aria-label="Maximize" data-i18n-attr="aria-label:ui.window.maximize">⛶</button>
+                    <button type="button" data-close onclick="closeNetrun()" aria-label="Close" data-i18n-attr="aria-label:ui.window.close">✕</button>
+                </span>
+            </header>
+            <div id="netrunBody" class="netrun-body"></div>
+        </section>
+
+        <!-- Settings -->
+        <section id="settingsPanel" class="app-window settings-window" style="display: none;" aria-label="Settings" data-i18n-attr="aria-label:ui.settings.title">
+            <header class="window-header">
+                <span data-i18n="ui.settings.title">Settings</span>
+                <span class="window-buttons">
+                    <button type="button" data-close onclick="closeSettings()" aria-label="Close" data-i18n-attr="aria-label:ui.window.close">✕</button>
                 </span>
             </header>
             <div class="settings-body">
-                <h3>Accent</h3>
+                <h3 data-i18n="ui.settings.language">Language</h3>
+                <div id="langOptions" class="theme-swatches lang-options"></div>
+
+                <h3 data-i18n="ui.settings.accent">Accent</h3>
                 <div id="themeSwatches" class="theme-swatches"></div>
 
-                <h3>Display</h3>
+                <h3 data-i18n="ui.settings.display">Display</h3>
                 <label class="setting-row">
                     <input type="checkbox" id="setting-crt" checked>
-                    <span>CRT scanlines &amp; flicker</span>
+                    <span data-i18n="ui.settings.crt">CRT scanlines &amp; flicker</span>
                 </label>
                 <label class="setting-row">
                     <input type="checkbox" id="setting-motion" checked>
-                    <span>Animations &amp; glitch effects</span>
+                    <span data-i18n="ui.settings.motion">Animations &amp; glitch effects</span>
                 </label>
+                <label class="setting-row">
+                    <input type="checkbox" id="setting-tilt" checked>
+                    <span data-i18n="ui.settings.tilt">Tilt depth (wallpaper moves as you tilt your phone)</span>
+                </label>
+                <div class="setting-sub tilt-link">
+                    <span id="tilt-status" role="status" data-i18n="ui.settings.tiltChecking">Checking the motion sensor…</span>
+                    <button type="button" id="tilt-sync" class="tilt-sync" hidden data-i18n="ui.tilt.buttonSync">◉ Sync</button>
+                </div>
 
-                <h3>Audio</h3>
+                <h3 data-i18n="ui.settings.audio">Audio</h3>
                 <label class="setting-row">
                     <input type="checkbox" id="setting-sound" checked>
-                    <span>Interface sounds</span>
+                    <span data-i18n="ui.settings.sounds">Interface sounds</span>
                 </label>
 
-                <p class="settings-note">Preferences are stored in this browser only.</p>
+                <p class="settings-note" data-i18n="ui.settings.note">Preferences are stored in this browser only.</p>
             </div>
         </section>
 
         <!-- Explorer -->
-        <section id="explorer" class="explorer app-window" style="display: none;" aria-label="File explorer">
+        <section id="explorer" class="explorer app-window" style="display: none;" aria-label="File explorer" data-i18n-attr="aria-label:ui.explorer.window">
             <header class="explorer-header window-header">
-                <span>Explorer</span>
+                <span data-i18n="ui.explorer.title">Explorer</span>
                 <span class="window-buttons">
-                    <button type="button" onclick="toggleFullScreenWindow('explorer')" aria-label="Maximize">⛶</button>
-                    <button type="button" data-close onclick="closeExplorer()" aria-label="Close">✕</button>
+                    <button type="button" onclick="toggleFullScreenWindow('explorer')" aria-label="Maximize" data-i18n-attr="aria-label:ui.window.maximize">⛶</button>
+                    <button type="button" data-close onclick="closeExplorer()" aria-label="Close" data-i18n-attr="aria-label:ui.window.close">✕</button>
                 </span>
             </header>
             <div class="explorer-content">
                 <div class="folder-container">
                     <button type="button" class="folder" onclick="showContent('about-me')">
                         <img src="assets/img/folder-icon.png" alt="" width="40" height="40">
-                        <span class="folder-label">About Me</span>
+                        <span class="folder-label" data-i18n="ui.explorer.folders.about">About Me</span>
                     </button>
                     <button type="button" class="folder" onclick="showContent('projects')">
                         <img src="assets/img/folder-icon.png" alt="" width="40" height="40">
-                        <span class="folder-label">Projects</span>
+                        <span class="folder-label" data-i18n="ui.explorer.folders.projects">Projects</span>
+                    </button>
+                    <button type="button" class="folder" onclick="showContent('repos')">
+                        <img src="assets/img/folder-icon.png" alt="" width="40" height="40">
+                        <span class="folder-label" data-i18n="ui.explorer.folders.repos">Repos</span>
                     </button>
                     <button type="button" class="folder" onclick="showContent('links')">
                         <img src="assets/img/folder-icon.png" alt="" width="40" height="40">
-                        <span class="folder-label">Links</span>
+                        <span class="folder-label" data-i18n="ui.explorer.folders.links">Links</span>
                     </button>
                     <button type="button" class="folder" onclick="showContent('contact')">
                         <img src="assets/img/folder-icon.png" alt="" width="40" height="40">
-                        <span class="folder-label">Chat</span>
+                        <span class="folder-label" data-i18n="ui.explorer.folders.chat">Chat</span>
                     </button>
                     <button type="button" class="folder" onclick="showContent('pictures')">
                         <img src="assets/img/folder-icon.png" alt="" width="40" height="40">
-                        <span class="folder-label">Pictures</span>
+                        <span class="folder-label" data-i18n="ui.explorer.folders.pictures">Pictures</span>
                     </button>
                     <button type="button" class="folder" onclick="showContent('bin')">
                         <img src="assets/img/folder-icon.png" alt="" width="40" height="40">
-                        <span class="folder-label">Bin</span>
+                        <span class="folder-label" data-i18n="ui.explorer.folders.bin">Bin</span>
                     </button>
                 </div>
 
                 <div id="about-me" class="folder-content">
-                    <button type="button" class="back-button" onclick="hideContent('about-me')">← Back</button>
-                    <h2>About Me</h2>
-                    <p>I see you made it — welcome to the liminal surface of dust that falls from the inner workings of my ICE server, {Dread_OS}.</p>
-                    <p>I'm a netrunner, and other things: I build on-chain tools, ship weird web experiments, and make music somewhere between synthwave and trap.</p>
-                    <p class="muted">Tip: open <strong>term.exe</strong> and type <code>help</code> — everything here is reachable from the shell too.</p>
+                    <button type="button" class="back-button" data-i18n="ui.explorer.back" onclick="hideContent('about-me')">← Back</button>
+                    <h2 data-i18n="ui.explorer.about.title">About Me</h2>
+                    <p data-i18n-html="ui.explorer.about.intro">I see you made it — welcome to the liminal surface of dust that falls from the inner workings of my ICE server, {Dread_OS}.</p>
+                    <p data-i18n-html="ui.explorer.about.work">I'm a netrunner, and other things: a post-quantum Layer 1 with mainnet live (<a href="https://rougechain.io" target="_blank" rel="noopener noreferrer">RougeChain</a>), its encrypted wallet and messenger, now on the App Store (<a href="https://qwalla.io" target="_blank" rel="noopener noreferrer">Qwalla</a>), a forum that doesn't shadowban (<a href="https://antireddit.com" target="_blank" rel="noopener noreferrer">AntiReddit</a>), a gen-AI studio (<a href="https://gltchrunner.com" target="_blank" rel="noopener noreferrer">GltchRunner</a>), browser games, and music somewhere between synthwave and trap.</p>
+                    <p data-i18n-html="ui.explorer.about.code">Six languages across 33 public repos — the source is on <a href="https://github.com/cyberdreadx" target="_blank" rel="noopener noreferrer">GitHub</a>. The stuff that pays the bills lives at <a href="https://brandonmenard.dev" target="_blank" rel="noopener noreferrer">brandonmenard.dev</a>.</p>
+                    <p class="muted" data-i18n-html="ui.explorer.about.tip">Tip: open <strong>term.exe</strong> and type <code>help</code> — everything here is reachable from the shell too.</p>
+                    <div class="about-cta">
+                        <button type="button" class="cta cta-primary" onclick="openProjects()" data-i18n="ui.explorer.about.projects">See my projects →</button>
+                        <span class="about-cta-label" data-i18n="ui.explorer.about.follow">Follow the signal</span>
+                        <a class="cta" href="https://www.youtube.com/@cyberdread" target="_blank" rel="noopener noreferrer">YouTube</a>
+                        <a class="cta" href="https://t.me/rougecoinv3" target="_blank" rel="noopener noreferrer">Telegram</a>
+                        <a class="cta" href="https://x.com/rougecoin" target="_blank" rel="noopener noreferrer">X</a>
+                        <a class="cta" href="https://github.com/cyberdreadx" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
                 </div>
 
                 <div id="projects" class="folder-content">
-                    <button type="button" class="back-button" onclick="hideContent('projects')">← Back</button>
-                    <h2>Projects</h2>
+                    <button type="button" class="back-button" data-i18n="ui.explorer.back" onclick="hideContent('projects')">← Back</button>
+                    <h2 data-i18n="ui.explorer.projects.title">Projects</h2>
+                    <div class="projects-intro" data-i18n="ui.explorer.projects.intro">Everything I make, and where to get it.</div>
+                    <!-- Rendered from js/data/site-config.js: cards with their calls to action -->
+                    <div id="projectsGrid" class="project-cards"></div>
+                </div>
+
+                <div id="repos" class="folder-content">
+                    <button type="button" class="back-button" data-i18n="ui.explorer.back" onclick="hideContent('repos')">← Back</button>
+                    <h2 data-i18n="ui.explorer.repos.title">Repos</h2>
+                    <p class="repos-intro" data-i18n="ui.explorer.repos.intro">Six languages across 33 public repos. Selected work:</p>
                     <!-- Rendered from js/data/site-config.js -->
-                    <div id="projectsGrid" class="image-grid"></div>
+                    <div id="reposList" class="repo-list"></div>
+                    <a class="market-explorer" target="_blank" rel="noopener noreferrer"
+                       href="https://github.com/cyberdreadx" data-i18n="ui.explorer.repos.all">
+                        All repos on GitHub →
+                    </a>
                 </div>
 
                 <div id="links" class="folder-content">
-                    <button type="button" class="back-button" onclick="hideContent('links')">← Back</button>
-                    <h2>Links</h2>
+                    <button type="button" class="back-button" data-i18n="ui.explorer.back" onclick="hideContent('links')">← Back</button>
+                    <h2 data-i18n="ui.explorer.links.title">Links</h2>
                     <div id="linksGrid" class="image-grid"></div>
                 </div>
 
                 <div id="contact" class="folder-content">
-                    <button type="button" class="back-button" onclick="hideContent('contact')">← Back</button>
-                    <h2>Secret Chat</h2>
+                    <button type="button" class="back-button" data-i18n="ui.explorer.back" onclick="hideContent('contact')">← Back</button>
+                    <h2 data-i18n="ui.explorer.chat.title">Secret Chat</h2>
                     <div class="chat-container">
                         <div id="messageList" class="message-list" role="log" aria-live="polite"></div>
                         <p id="chatStatus" class="chat-status" role="status"></p>
                         <div class="chat-input">
-                            <input type="text" id="nameInput" placeholder="Handle" maxlength="20" aria-label="Your handle">
-                            <input type="text" id="messageInput" placeholder="Type a message..." maxlength="200" aria-label="Message">
-                            <button type="button" id="chatSendBtn" onclick="sendMessage()">Send</button>
+                            <input type="text" id="nameInput" placeholder="Handle" maxlength="20" aria-label="Your handle" data-i18n-attr="placeholder:ui.explorer.chat.handle; aria-label:ui.explorer.chat.handleLabel">
+                            <input type="text" id="messageInput" placeholder="Type a message..." maxlength="200" aria-label="Message" data-i18n-attr="placeholder:ui.explorer.chat.message; aria-label:ui.explorer.chat.messageLabel">
+                            <button type="button" id="chatSendBtn" onclick="sendMessage()" data-i18n="ui.explorer.chat.send">Send</button>
                         </div>
                     </div>
                 </div>
 
                 <div id="pictures" class="folder-content">
-                    <button type="button" class="back-button" onclick="hideContent('pictures')">← Back</button>
-                    <h2>Images</h2>
+                    <button type="button" class="back-button" data-i18n="ui.explorer.back" onclick="hideContent('pictures')">← Back</button>
+                    <h2 data-i18n="ui.explorer.pictures.title">Images</h2>
                     <div class="image-grid">
-                        <button type="button" class="project-item" onclick="openImageViewer('assets/img/background.png', 'Desktop background')">
-                            <img src="assets/img/background.png" alt="Desktop background" class="project-thumb" loading="lazy" decoding="async">
+                        <button type="button" class="project-item" onclick="openImageViewer('assets/img/wallpaper-neon.jpg', this.dataset.caption)" data-caption="Neon wallpaper" data-i18n-attr="data-caption:ui.explorer.pictures.neon">
+                            <img src="assets/img/wallpaper-neon-thumb.jpg" alt="Neon wallpaper" data-i18n-attr="alt:ui.explorer.pictures.neon" class="project-thumb" loading="lazy" decoding="async">
+                            <span class="project-label">wallpaper.jpg</span>
+                        </button>
+                        <button type="button" class="project-item" onclick="openImageViewer('assets/img/background.png', this.dataset.caption)" data-caption="Previous desktop background" data-i18n-attr="data-caption:ui.explorer.pictures.desktopCaption">
+                            <img src="assets/img/background.png" alt="Desktop background" data-i18n-attr="alt:ui.explorer.pictures.desktop" class="project-thumb" loading="lazy" decoding="async">
                             <span class="project-label">background.png</span>
                         </button>
-                        <button type="button" class="project-item" onclick="openImageViewer('assets/img/cybergirl.jpg', 'Cybergirl')">
-                            <img src="assets/img/cybergirl.jpg" alt="Cybergirl" class="project-thumb" loading="lazy" decoding="async">
+                        <button type="button" class="project-item" onclick="openImageViewer('assets/img/cybergirl.jpg', this.dataset.caption)" data-caption="Cybergirl" data-i18n-attr="data-caption:ui.explorer.pictures.cybergirl">
+                            <img src="assets/img/cybergirl.jpg" alt="Cybergirl" data-i18n-attr="alt:ui.explorer.pictures.cybergirl" class="project-thumb" loading="lazy" decoding="async">
                             <span class="project-label">cybergirl.jpg</span>
                         </button>
-                        <button type="button" class="project-item" onclick="openImageViewer('assets/img/background.jpg', 'Alternate background')">
-                            <img src="assets/img/background.jpg" alt="Alternate background" class="project-thumb" loading="lazy" decoding="async">
+                        <button type="button" class="project-item" onclick="openImageViewer('assets/img/background.jpg', this.dataset.caption)" data-caption="Alternate background" data-i18n-attr="data-caption:ui.explorer.pictures.alternate">
+                            <img src="assets/img/background.jpg" alt="Alternate background" data-i18n-attr="alt:ui.explorer.pictures.alternate" class="project-thumb" loading="lazy" decoding="async">
                             <span class="project-label">background.jpg</span>
                         </button>
                     </div>
                 </div>
 
                 <div id="bin" class="folder-content">
-                    <button type="button" class="back-button" onclick="hideContent('bin')">← Back</button>
+                    <button type="button" class="back-button" data-i18n="ui.explorer.back" onclick="hideContent('bin')">← Back</button>
                     <h2>bin</h2>
-                    <p>nothing to hack here...</p>
-                    <p class="muted">(try <code>sudo</code> in term.exe)</p>
+                    <p data-i18n="ui.explorer.bin.text">nothing to hack here...</p>
+                    <p class="muted" data-i18n-html="ui.explorer.bin.hint">(try <code>sudo</code> in term.exe)</p>
                 </div>
 
                 <div id="imageViewer" class="image-viewer">
-                    <button type="button" class="close-btn" onclick="closeImageViewer()" aria-label="Close image">×</button>
+                    <button type="button" class="close-btn" onclick="closeImageViewer()" aria-label="Close image" data-i18n-attr="aria-label:ui.explorer.pictures.closeViewer">×</button>
                     <img id="viewerImage" src="" alt="">
                 </div>
             </div>
         </section>
 
         <!-- Music player -->
-        <section id="musicPlayer" class="music-player app-window" style="display: none;" aria-label="Music player">
+        <section id="musicPlayer" class="music-player app-window" style="display: none;" aria-label="Music player" data-i18n-attr="aria-label:ui.music.window">
             <header class="player-header window-header">
-                <span>CyberDread Playlist</span>
+                <span data-i18n="ui.music.title">CyberDread Playlist</span>
                 <span class="window-buttons">
-                    <button type="button" onclick="toggleFullScreenWindow('musicPlayer')" aria-label="Maximize">⛶</button>
-                    <button type="button" data-close onclick="toggleMusicPlayer()" aria-label="Close">✕</button>
+                    <button type="button" onclick="toggleFullScreenWindow('musicPlayer')" aria-label="Maximize" data-i18n-attr="aria-label:ui.window.maximize">⛶</button>
+                    <button type="button" data-close onclick="toggleMusicPlayer()" aria-label="Close" data-i18n-attr="aria-label:ui.window.close">✕</button>
                 </span>
             </header>
             <div class="player-body">
@@ -359,115 +464,152 @@
                     <canvas id="visualizer" aria-hidden="true"></canvas>
                 </div>
                 <div class="track-info">
-                    <span class="marquee" data-song-title>No track playing</span>
+                    <span class="marquee" data-song-title data-i18n="ui.music.noTrack">No track playing</span>
                 </div>
                 <div class="controls">
-                    <button type="button" onclick="previousTrack()" aria-label="Previous track">⏮</button>
-                    <button type="button" onclick="togglePlay()" data-play-toggle aria-label="Play">▶</button>
-                    <button type="button" onclick="nextTrack()" aria-label="Next track">⏭</button>
-                    <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.7" aria-label="Volume">
+                    <button type="button" onclick="previousTrack()" aria-label="Previous track" data-i18n-attr="aria-label:ui.music.previous">⏮</button>
+                    <button type="button" onclick="togglePlay()" data-play-toggle aria-label="Play" data-i18n-attr="aria-label:ui.music.play">▶</button>
+                    <button type="button" onclick="nextTrack()" aria-label="Next track" data-i18n-attr="aria-label:ui.music.next">⏭</button>
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.7" aria-label="Volume" data-i18n-attr="aria-label:ui.music.volume">
                 </div>
                 <!-- Rendered from js/data/site-config.js -->
                 <div id="playlist" class="playlist"></div>
             </div>
         </section>
 
-        <!-- RougeCoin -->
-        <section id="rougeCoinInterface" class="explorer app-window" style="display: none;" aria-label="RougeCoin">
+        <!-- RougeChain / XRGE. Lists and copy render from ROUGECHAIN in js/data/site-config.js -->
+        <section id="rougeCoinInterface" class="explorer app-window" style="display: none;" aria-label="RougeChain">
             <header class="explorer-header window-header">
-                <span>RougeCoin (XRGE)</span>
+                <span>RougeChain · XRGE</span>
                 <span class="window-buttons">
-                    <button type="button" onclick="toggleFullScreenWindow('rougeCoinInterface')" aria-label="Maximize">⛶</button>
-                    <button type="button" data-close onclick="closeRougeCoin()" aria-label="Close">✕</button>
+                    <button type="button" onclick="toggleFullScreenWindow('rougeCoinInterface')" aria-label="Maximize" data-i18n-attr="aria-label:ui.window.maximize">⛶</button>
+                    <button type="button" data-close onclick="closeRougeCoin()" aria-label="Close" data-i18n-attr="aria-label:ui.window.close">✕</button>
                 </span>
             </header>
             <div class="explorer-content rougecoin-content">
                 <div class="rougecoin-header">
-                    <img src="assets/img/rougecoin-icon.png" alt="" class="rougecoin-logo" width="64" height="64">
-                    <h2>RougeCoin</h2>
-                    <p class="rougecoin-tagline">Community ERC-20 on <strong>Base</strong></p>
-                    <button type="button" class="contract-copy" onclick="copyContractAddress()">
-                        <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>
-                        <code>0x1471…4317</code>
-                        <span id="contractCopyStatus" class="copy-status"></span>
-                    </button>
+                    <img src="assets/img/rougechain-icon.png" alt="" class="rougecoin-logo" width="64" height="64">
+                    <h2>RougeChain</h2>
+                    <p class="rougecoin-tagline" data-i18n-html="ui.rougechain.tagline">Post-quantum from genesis · <strong>mainnet live</strong> · native token <strong>XRGE</strong></p>
+                    <div class="chain-cta">
+                        <a class="chain-cta-main" href="https://rougechain.io" target="_blank" rel="noopener noreferrer">rougechain.io →</a>
+                        <a class="chain-cta-buy" data-buy-xrge href="https://rougechain.io/buy" target="_blank" rel="noopener noreferrer" data-i18n="ui.rougechain.buy">Buy XRGE</a>
+                    </div>
                 </div>
 
                 <div class="rougecoin-sections">
-                    <section class="rougecoin-section">
-                        <h3>Market</h3>
+                    <section class="rougecoin-section chain-section">
+                        <h3><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg> <span data-i18n="ui.rougechain.network">Network — live</span></h3>
                         <div class="market-data">
                             <div class="market-item">
-                                <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg> Price</span>
+                                <span class="market-label" data-i18n="ui.rougechain.height">Block height</span>
+                                <span class="market-value" id="chainHeight">—</span>
+                            </div>
+                            <div class="market-item">
+                                <span class="market-label" data-i18n="ui.rougechain.finalized">Finalized</span>
+                                <span class="market-value" id="chainFinalized">—</span>
+                            </div>
+                            <div class="market-item">
+                                <span class="market-label" data-i18n="ui.rougechain.validators">Validators</span>
+                                <span class="market-value" id="chainValidators">—</span>
+                            </div>
+                            <div class="market-item">
+                                <span class="market-label" data-i18n="ui.rougechain.peers">Peers</span>
+                                <span class="market-value" id="chainPeers">—</span>
+                            </div>
+                            <div class="market-item">
+                                <span class="market-label" data-i18n="ui.rougechain.burned">Fees burned</span>
+                                <span class="market-value" id="chainBurned">—</span>
+                            </div>
+                        </div>
+                        <p id="chainUpdated" class="market-updated"></p>
+                        <a class="market-explorer" target="_blank" rel="noopener noreferrer"
+                           href="https://rougechain.io/blockchain" data-i18n="ui.rougechain.explorer">
+                            Open the explorer →
+                        </a>
+                    </section>
+
+                    <section class="rougecoin-section eco-section">
+                        <h3><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg> <span data-i18n="ui.rougechain.layer1">Post-quantum Layer 1</span></h3>
+                        <p class="chain-summary" id="chainSummary"></p>
+                        <ul class="chain-features" id="chainCrypto"></ul>
+                        <div id="chainEcosystem" class="eco"></div>
+                    </section>
+
+                    <section class="rougecoin-section">
+                        <h3 data-i18n="ui.rougechain.token">XRGE — one token, two networks</h3>
+                        <p class="chain-summary" id="xrgeNative"></p>
+                        <p class="chain-summary" id="xrgeBase"></p>
+                        <button type="button" class="contract-copy" onclick="copyContractAddress()">
+                            <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>
+                            <span data-i18n="ui.rougechain.contract">Base contract</span>
+                            <code>0x1471…4317</code>
+                            <span id="contractCopyStatus" class="copy-status"></span>
+                        </button>
+                    </section>
+
+                    <section class="rougecoin-section">
+                        <h3 data-i18n="ui.rougechain.market">Market — XRGE on Base</h3>
+                        <div class="market-data">
+                            <div class="market-item">
+                                <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg> <span data-i18n="ui.rougechain.price">Price</span></span>
                                 <span class="market-value" id="rougePrice">—</span>
                             </div>
                             <div class="market-item">
-                                <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg> 24h</span>
+                                <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg> <span data-i18n="ui.rougechain.change">24h</span></span>
                                 <span class="market-value" id="rougeChange">—</span>
                             </div>
                             <div class="market-item">
-                                <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-bank"/></svg> Market cap</span>
+                                <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-bank"/></svg> <span data-i18n="ui.rougechain.cap">Market cap</span></span>
                                 <span class="market-value" id="rougeCap">—</span>
                             </div>
                             <div class="market-item">
-                                <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-droplet"/></svg> Liquidity</span>
+                                <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-droplet"/></svg> <span data-i18n="ui.rougechain.liquidity">Liquidity</span></span>
                                 <span class="market-value" id="rougeLiquidity">—</span>
                             </div>
                             <div class="market-item">
-                                <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg> 24h volume</span>
+                                <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg> <span data-i18n="ui.rougechain.volume">24h volume</span></span>
                                 <span class="market-value" id="rougeVolume">—</span>
                             </div>
                         </div>
                         <p id="rougeUpdated" class="market-updated"></p>
-                        <a id="marketPairLink" class="market-explorer" hidden target="_blank" rel="noopener noreferrer" href="#">
+                        <a class="rougecoin-link buy-link" data-buy-xrge target="_blank" rel="noopener noreferrer" href="https://rougechain.io/buy">
+                            <svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg><span data-i18n="ui.rougechain.buyAerodrome">Buy XRGE on Aerodrome</span>
+                        </a>
+                        <a class="rougecoin-link buy-link" data-buy-coinbase target="_blank" rel="noopener noreferrer" href="https://www.coinbase.com/price/base-rougecoin-4317">
+                            <svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg><span data-i18n="ui.rougechain.buyCoinbase">Buy XRGE on Coinbase</span>
+                        </a>
+                        <a id="marketPairLink" class="market-explorer" hidden target="_blank" rel="noopener noreferrer" href="#" data-i18n="ui.rougechain.poolChart">
                             View the pool chart →
                         </a>
                         <a class="market-explorer" target="_blank" rel="noopener noreferrer"
-                           href="https://basescan.org/token/0x147120faEC9277ec02d957584CFCD92B56A24317">
+                           href="https://basescan.org/token/0x147120faEC9277ec02d957584CFCD92B56A24317" data-i18n="ui.rougechain.basescan">
                             View contract on BaseScan →
                         </a>
                     </section>
 
                     <section class="rougecoin-section">
-                        <h3>Connect</h3>
-                        <div class="rougecoin-links">
-                            <a href="https://t.me/rougecoinv3" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
-                                <svg class="ico" aria-hidden="true"><use href="#i-telegram"/></svg><span>Telegram community</span>
-                            </a>
-                            <a href="https://rougecoin.io" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
-                                <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span>rougecoin.io</span>
-                            </a>
-                            <a href="https://rougechain.io" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
-                                <svg class="ico" aria-hidden="true"><use href="#i-chain"/></svg><span>RougeChain</span>
-                            </a>
-                            <a href="https://aerodrome.finance/swap?from=0x833589fcd6edb6e08f4c7c32d4f71b54bda02913&amp;to=0x147120faec9277ec02d957584cfcd92b56a24317&amp;chain0=8453&amp;chain1=8453"
-                               target="_blank" rel="noopener noreferrer" class="rougecoin-link buy-link">
-                                <svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg><span>Buy on Aerodrome</span>
-                            </a>
-                            <a href="https://www.coinbase.com/price/base-rougecoin-4317"
-                               target="_blank" rel="noopener noreferrer" class="rougecoin-link buy-link">
-                                <svg class="ico" aria-hidden="true"><use href="#i-bank"/></svg><span>Buy on Coinbase</span>
-                            </a>
-                        </div>
+                        <h3 data-i18n="ui.rougechain.community">Community</h3>
+                        <div class="rougecoin-links" id="chainCommunity"></div>
                     </section>
 
                     <section class="rougecoin-section swap-section">
-                        <h3><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg> Swap</h3>
+                        <h3><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg> <span data-i18n="ui.rougechain.swap">Swap</span></h3>
                         <div class="swap-interface">
                             <div class="wallet-status">
-                                <div id="walletAddress">Wallet not connected</div>
+                                <div id="walletAddress" data-i18n="ui.rougechain.walletNone">Wallet not connected</div>
                                 <button type="button" id="connectWalletBtn" class="connect-wallet-btn" onclick="connectWallet()">
-                                    <svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg> Connect Wallet
+                                    <svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg> <span data-i18n="ui.rougechain.connect">Connect Wallet</span>
                                 </button>
                             </div>
 
                             <div id="walletBalances" class="wallet-balances" style="display: none;"></div>
 
                             <div class="swap-input">
-                                <label for="fromAmount">From</label>
+                                <label for="fromAmount" data-i18n="ui.rougechain.from">From</label>
                                 <div class="token-input">
                                     <input type="number" id="fromAmount" placeholder="0.0" step="0.0001" min="0" inputmode="decimal">
-                                    <select id="fromToken" aria-label="Input token">
+                                    <select id="fromToken" aria-label="Input token" data-i18n-attr="aria-label:ui.rougechain.fromToken">
                                         <option value="ETH">ETH</option>
                                         <option value="USDC">USDC</option>
                                         <option value="USDT">USDT</option>
@@ -478,13 +620,13 @@
                             <div class="swap-arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg></div>
 
                             <div class="swap-input">
-                                <label for="toAmount">To (estimated)</label>
+                                <label for="toAmount" data-i18n="ui.rougechain.to">To (estimated)</label>
                                 <div class="token-input">
                                     <!-- Text, not number: the estimate is comma-grouped for
                                          readability and <input type="number"> discards any
                                          value that is not a bare numeric string. -->
                                     <input type="text" id="toAmount" placeholder="0.0" readonly
-                                           inputmode="decimal" aria-label="Estimated XRGE received">
+                                           inputmode="decimal" aria-label="Estimated XRGE received" data-i18n-attr="aria-label:ui.rougechain.toAmount">
                                     <div class="token-select">
                                         <img src="assets/img/rougecoin-icon.png" alt="" class="token-icon" width="20" height="20">
                                         <span>XRGE</span>
@@ -493,17 +635,18 @@
                             </div>
 
                             <div class="swap-info">
-                                <div class="swap-details"><span>Rate</span><span id="swapRate">-</span></div>
-                                <div class="swap-details"><span>Est. price impact</span><span id="priceImpact">-</span></div>
-                                <div class="swap-details"><span>Network fee</span><span id="networkFee">-</span></div>
+                                <div class="swap-details"><span data-i18n="ui.rougechain.rate">Rate</span><span id="swapRate">-</span></div>
+                                <div class="swap-details"><span data-i18n="ui.rougechain.impact">Est. price impact</span><span id="priceImpact">-</span></div>
+                                <div class="swap-details"><span data-i18n="ui.rougechain.fee">Network fee</span><span id="networkFee">-</span></div>
                             </div>
 
-                            <button type="button" id="swapButton" class="swap-button" onclick="performSwap()" disabled>
+                            <button type="button" id="swapButton" class="swap-button" onclick="performSwap()" disabled data-i18n="ui.rougechain.connectToSwap">
                                 Connect Wallet to Swap
                             </button>
-                            <p class="swap-disclaimer">
-                                Estimates are indicative. XRGE trades on <strong>Base</strong>; the
-                                swap is executed on Uniswap, which quotes the final rate.
+                            <p class="swap-disclaimer" data-i18n-html="ui.rougechain.disclaimer">
+                                Estimates are indicative. XRGE trades on <strong>Base</strong>. The
+                                swap opens on Aerodrome with the pair selected; enter the amount there
+                                for the final quote.
                             </p>
                         </div>
                     </section>
@@ -511,120 +654,18 @@
             </div>
         </section>
 
-        <!-- RougeChain -->
-        <section id="rougeChainInterface" class="explorer app-window" style="display: none;" aria-label="RougeChain">
-            <header class="explorer-header window-header">
-                <span>RougeChain</span>
-                <span class="window-buttons">
-                    <button type="button" onclick="toggleFullScreenWindow('rougeChainInterface')" aria-label="Maximize">&#9142;</button>
-                    <button type="button" data-close onclick="closeRougeChain()" aria-label="Close">&#10005;</button>
-                </span>
-            </header>
-            <div class="explorer-content rougechain-content">
-                <div class="chain-header">
-                    <h2>
-                        <svg class="ico chain-mark" aria-hidden="true"><use href="#i-chain"/></svg>
-                        RougeChain
-                    </h2>
-                    <p class="chain-tagline">
-                        A Layer 1 that was post-quantum from genesis, not patched in later.
-                    </p>
-                    <p class="chain-status-row">
-                        <span id="chainLive" class="chain-live">connecting...</span>
-                        <code id="chainIdLabel">rougechain-mainnet-1</code>
-                    </p>
-                </div>
-
-                <section class="rougecoin-section">
-                    <h3>Live chain</h3>
-                    <div class="market-data">
-                        <div class="market-item">
-                            <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-chain"/></svg> Block height</span>
-                            <span class="market-value" id="chainHeight">--</span>
-                        </div>
-                        <div class="market-item">
-                            <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg> Finalized</span>
-                            <span class="market-value" id="chainFinalized">--</span>
-                        </div>
-                        <div class="market-item">
-                            <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg> Validators</span>
-                            <span class="market-value" id="chainValidators">--</span>
-                        </div>
-                        <div class="market-item">
-                            <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg> Peers</span>
-                            <span class="market-value" id="chainPeers">--</span>
-                        </div>
-                        <div class="market-item">
-                            <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg> Base fee</span>
-                            <span class="market-value" id="chainBaseFee">--</span>
-                        </div>
-                        <div class="market-item">
-                            <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-droplet"/></svg> Fees burned</span>
-                            <span class="market-value" id="chainBurned">--</span>
-                        </div>
-                    </div>
-                    <p id="chainUpdated" class="market-updated"></p>
-                    <a class="market-explorer" target="_blank" rel="noopener noreferrer"
-                       href="https://rougechain.io/blockchain">Open the explorer &rarr;</a>
-                </section>
-
-                <section class="rougecoin-section">
-                    <h3>Post-quantum from genesis</h3>
-                    <p class="chain-why">
-                        Bitcoin, Ethereum and most chains sign with elliptic-curve keys, which a
-                        large enough quantum computer breaks. RougeChain started post-quantum,
-                        so there is nothing to migrate.
-                    </p>
-                    <ul class="chain-specs">
-                        <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
-                            Signatures <strong id="chainSignatures">--</strong></li>
-                        <li><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg>
-                            Key exchange <strong id="chainKeyExchange">--</strong></li>
-                        <li><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>
-                            WASM smart contracts</li>
-                        <li><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>
-                            <strong id="chainLicense">--</strong>, open source</li>
-                    </ul>
-                </section>
-
-                <section class="rougecoin-section">
-                    <h3>Ecosystem</h3>
-                    <!-- Rendered from ECOSYSTEM in js/data/site-config.js -->
-                    <div id="ecosystemGrid"></div>
-                </section>
-
-                <section class="rougecoin-section">
-                    <h3>Wallets &amp; docs</h3>
-                    <div class="rougecoin-links">
-                        <a href="https://apps.apple.com/us/app/qwalla/id6794071016" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
-                            <svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Qwalla for iOS</span>
-                        </a>
-                        <a href="https://chromewebstore.google.com/detail/rougechain-wallet/ilkbgjgphhaolfdjkfefdfiifipmhakj" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
-                            <svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg><span>Browser extension</span>
-                        </a>
-                        <a href="https://docs.rougechain.io" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
-                            <svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>Documentation</span>
-                        </a>
-                        <a href="https://github.com/cyberdreadx/rougechain-node" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
-                            <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg><span>rougechain-node</span>
-                        </a>
-                    </div>
-                </section>
-            </div>
-        </section>
-
         <!-- Shutdown -->
-        <div id="shutdownModal" class="modal" role="dialog" aria-modal="true" aria-label="Shut down">
-            <p>Ready to shut down?</p>
+        <div id="shutdownModal" class="modal" role="dialog" aria-modal="true" aria-label="Shut down" data-i18n-attr="aria-label:ui.shutdown.label">
+            <p data-i18n="ui.shutdown.question">Ready to shut down?</p>
             <div class="modal-buttons">
-                <button type="button" class="modal-button" onclick="initiateShutdown()">Yes</button>
-                <button type="button" class="modal-button" onclick="closeShutdownModal()">No</button>
+                <button type="button" class="modal-button" onclick="initiateShutdown()" data-i18n="ui.shutdown.yes">Yes</button>
+                <button type="button" class="modal-button" onclick="closeShutdownModal()" data-i18n="ui.shutdown.no">No</button>
             </div>
         </div>
 
         <div id="shutdownScreen" class="shutdown-screen">
             <div class="shutdown-content">
-                <p>SHUTTING DOWN...</p>
+                <p data-i18n="ui.shutdown.screen">SHUTTING DOWN...</p>
                 <div class="loading-bar"></div>
             </div>
         </div>

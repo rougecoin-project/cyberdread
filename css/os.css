@@ -1,0 +1,1281 @@
+/* ================================================================== *
+ * {Dread_OS} skin
+ *
+ * A layer over styles.css: glass panels, one type system, a real icon
+ * grid, and a phone layout that behaves like a phone (home screen,
+ * full-screen sheets, a dock). Colours still come from --accent, so the
+ * Settings themes keep working.
+ * ================================================================== */
+
+/* Chakra Petch and IBM Plex Mono, SIL Open Font License (assets/fonts). */
+@font-face { font-family: "Chakra Petch"; font-weight: 500; font-display: swap; src: url(../assets/fonts/chakra-petch-500-latin.woff2) format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 600; font-display: swap; src: url(../assets/fonts/chakra-petch-600-latin.woff2) format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 700; font-display: swap; src: url(../assets/fonts/chakra-petch-700-latin.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(../assets/fonts/ibm-plex-mono-400-latin.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url(../assets/fonts/ibm-plex-mono-500-latin.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-display: swap; src: url(../assets/fonts/ibm-plex-mono-600-latin.woff2) format("woff2"); }
+/* Cyrillic (Russian). Plex Mono has its own; Chakra Petch has none, so
+   Tektur, a chamfered techno face in the same spirit, carries those letters.
+   Each downloads only when Cyrillic text is on screen. */
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(../assets/fonts/ibm-plex-mono-400-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url(../assets/fonts/ibm-plex-mono-500-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-display: swap; src: url(../assets/fonts/ibm-plex-mono-600-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Tektur"; font-weight: 500 700; font-display: swap; src: url(../assets/fonts/tektur-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+
+:root {
+    --bar: 54px;
+    --hot: #ff2a6d;
+    --hot-rgb: 255, 42, 109;
+    --violet: #8b5cf6;
+    --glass: rgba(8, 12, 19, 0.72);
+    --glass-strong: rgba(6, 9, 15, 0.9);
+    --line: rgba(var(--accent-rgb), 0.2);
+    --line-strong: rgba(var(--accent-rgb), 0.45);
+    --text: #e6f7fb;
+    --text-muted: rgba(230, 247, 251, 0.6);
+    --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+    --font-display: "Chakra Petch", "Tektur", "IBM Plex Mono", system-ui, sans-serif;
+    --radius: 10px;
+    --r-win: 14px;
+    --taskbar-h: var(--bar);
+    --blur: blur(20px) saturate(150%);
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body, html,
+.explorer,
+.app-window,
+.modal,
+.taskbar,
+.start-menu-dropdown,
+.icon,
+button,
+input,
+select {
+    font-family: var(--font-mono);
+}
+
+::selection { background: rgba(var(--hot-rgb), 0.45); color: #fff; }
+
+/* Thin, themed scrollbars inside windows. */
+.app-window *, .start-menu-dropdown {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--accent-rgb), 0.35) transparent;
+}
+.app-window ::-webkit-scrollbar { width: 8px; height: 8px; }
+.app-window ::-webkit-scrollbar-track { background: transparent; }
+.app-window ::-webkit-scrollbar-thumb { background: rgba(var(--accent-rgb), 0.3); border-radius: 8px; }
+.app-window ::-webkit-scrollbar-thumb:hover { background: rgba(var(--accent-rgb), 0.55); }
+
+/* ------------------------------------------------------------ wallpaper */
+
+/* A vignette and a darker floor so icons, widget and dock read against the
+   artwork, without dimming the middle of the picture. */
+.desktop {
+    background:
+        radial-gradient(120% 90% at 50% 40%, transparent 45%, rgba(2, 3, 8, 0.7) 100%),
+        linear-gradient(180deg, rgba(2, 3, 8, 0.1) 0%, rgba(2, 3, 8, 0.2) 55%, rgba(2, 3, 8, 0.8) 100%),
+        url('../assets/img/wallpaper-neon.jpg') center 32% / cover no-repeat fixed;
+    background-color: #05030a;
+}
+
+/* With tilt (js/modules/ui/tilt.js) the wallpaper moves on its own layer,
+   a little larger than the screen so its edges never show. */
+.has-wall .desktop { background: #05030a; }
+.wall {
+    position: fixed;
+    z-index: 0;
+    inset: -32px;
+    pointer-events: none;
+    background:
+        radial-gradient(120% 90% at 50% 40%, transparent 45%, rgba(2, 3, 8, 0.7) 100%),
+        linear-gradient(180deg, rgba(2, 3, 8, 0.1) 0%, rgba(2, 3, 8, 0.2) 55%, rgba(2, 3, 8, 0.8) 100%),
+        url('../assets/img/wallpaper-neon.jpg') center 32% / cover no-repeat;
+    will-change: translate;
+}
+.desktop-icons,
+.home-widget { will-change: translate; }
+
+/* GYRO.SYS: the one-time tilt ask on iOS (js/modules/ui/tilt.js). */
+.gyro-card {
+    position: fixed;
+    z-index: 1400;
+    left: 50%;
+    top: calc(env(safe-area-inset-top, 0px) + 196px);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: min(340px, calc(100vw - 28px));
+    box-sizing: border-box;
+    padding: 14px 16px 14px 12px;
+    translate: -50% 0;
+    color: var(--text);
+    background:
+        repeating-linear-gradient(0deg, rgba(var(--accent-rgb), 0.05) 0 1px, transparent 1px 3px),
+        linear-gradient(135deg, rgba(10, 16, 26, 0.92), rgba(4, 6, 12, 0.94));
+    border: 1px solid rgba(var(--accent-rgb), 0.45);
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 0 38px rgba(var(--accent-rgb), 0.22);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    animation: gyro-in 0.6s steps(1, end) both, gyro-scan 0.6s cubic-bezier(.2, .9, .25, 1) both;
+}
+/* Glitch in: a couple of hard jumps, then a scan from top to bottom. */
+@keyframes gyro-in {
+    0% { opacity: 0; translate: -50% 0; }
+    12% { opacity: 1; translate: calc(-50% - 6px) 0; filter: hue-rotate(80deg); }
+    22% { translate: calc(-50% + 4px) 0; filter: none; }
+    30% { translate: -50% 0; }
+    100% { opacity: 1; translate: -50% 0; }
+}
+@keyframes gyro-scan {
+    from { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+    to { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
+}
+.gyro-card.leaving,
+.gyro-chip.leaving {
+    animation: gyro-out 0.4s cubic-bezier(.6, 0, .8, .4) forwards;
+}
+@keyframes gyro-out {
+    to { opacity: 0; clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
+}
+
+.gyro-visual { flex: 0 0 76px; width: 76px; height: 76px; display: grid; place-items: center; }
+.gyro-glyph { width: 76px; height: 76px; overflow: visible; }
+.gyro-ring { fill: none; stroke: rgba(var(--accent-rgb), 0.55); stroke-width: 1.4; stroke-dasharray: 4 5; transform-origin: 40px 40px; animation: gyro-spin 9s linear infinite; }
+.gyro-ring-inner { stroke: rgba(var(--accent-rgb), 0.25); stroke-dasharray: 2 6; animation-direction: reverse; animation-duration: 6s; }
+.gyro-orbit { transform-origin: 40px 40px; animation: gyro-spin 2.8s linear infinite; }
+.gyro-orbit circle { fill: rgb(var(--accent-rgb)); filter: drop-shadow(0 0 4px rgb(var(--accent-rgb))); }
+.gyro-phone { transform-origin: 40px 40px; animation: gyro-rock 2.2s ease-in-out infinite; }
+.gyro-phone rect { fill: rgba(var(--accent-rgb), 0.12); stroke: #fff; stroke-width: 2; }
+.gyro-phone path { stroke: rgba(var(--accent-rgb), 0.9); stroke-width: 2; stroke-linecap: round; }
+@keyframes gyro-spin { to { rotate: 360deg; } }
+@keyframes gyro-rock {
+    0%, 100% { rotate: -18deg; }
+    50% { rotate: 18deg; }
+}
+
+.gyro-copy { min-width: 0; }
+.gyro-kicker { margin: 0 0 3px; font: 700 10.5px/1.2 var(--font-mono); letter-spacing: 0.14em; color: rgb(var(--accent-rgb)); }
+.gyro-kicker span { color: var(--text-muted); font-weight: 500; }
+.gyro-title { margin: 0; font: 700 20px/1.15 var(--font-display); letter-spacing: 0.02em; color: #fff; text-shadow: 0 0 16px rgba(var(--accent-rgb), 0.35); }
+.gyro-text { margin: 4px 0 0; font: 400 12.5px/1.4 var(--font-mono); color: var(--text-muted); }
+.gyro-actions { display: flex; gap: 8px; margin-top: 10px; }
+.gyro-actions button {
+    min-height: 38px;
+    padding: 0 14px;
+    font: 700 13px/1 var(--font-display);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 0;
+    cursor: pointer;
+}
+.gyro-sync {
+    color: #001519;
+    background: rgb(var(--accent-rgb));
+    border: 0;
+    clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+    animation: gyro-pulse 1.8s ease-in-out infinite;
+}
+.gyro-later { color: var(--text-muted); background: none; border: 1px solid rgba(255, 255, 255, 0.14); }
+@keyframes gyro-pulse {
+    50% { filter: drop-shadow(0 0 10px rgb(var(--accent-rgb))) brightness(1.15); }
+}
+
+/* Calibrating: a live spirit level; the ring fills as you tilt around. */
+.gyro-level { position: relative; width: 76px; height: 76px; }
+.gyro-level svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gyro-track { fill: rgba(var(--accent-rgb), 0.05); stroke: rgba(var(--accent-rgb), 0.2); stroke-width: 3; }
+.gyro-progress {
+    fill: none;
+    stroke: rgb(var(--accent-rgb));
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transform: rotate(-90deg);
+    transform-origin: 40px 40px;
+    filter: drop-shadow(0 0 4px rgb(var(--accent-rgb)));
+    transition: stroke-dashoffset 0.15s linear;
+}
+.gyro-cross { stroke: rgba(var(--accent-rgb), 0.25); stroke-width: 1; }
+.gyro-center { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1; stroke-dasharray: 2 2; }
+.gyro-bubble {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, rgb(var(--accent-rgb)) 55%, rgba(var(--accent-rgb), 0.4));
+    box-shadow: 0 0 14px rgb(var(--accent-rgb));
+}
+.gyro-card.online { border-color: rgb(var(--accent-rgb)); box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.5), 0 0 60px rgba(var(--accent-rgb), 0.45); }
+.gyro-card.online .gyro-title { color: rgb(var(--accent-rgb)); }
+.gyro-card.blocked { border-color: rgba(var(--hot-rgb, 255, 62, 120), 0.6); }
+
+/* Android: a one-time chip the first time tilt is felt. */
+.gyro-chip {
+    position: fixed;
+    z-index: 1400;
+    left: 50%;
+    top: calc(env(safe-area-inset-top, 0px) + 206px);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 16px;
+    translate: -50% 0;
+    font: 700 12px/1 var(--font-mono);
+    letter-spacing: 0.16em;
+    color: var(--text);
+    background: rgba(6, 10, 18, 0.85);
+    border: 1px solid rgba(var(--accent-rgb), 0.5);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    box-shadow: 0 0 30px rgba(var(--accent-rgb), 0.3);
+    animation: gyro-scan 0.45s cubic-bezier(.2, .9, .25, 1) both;
+}
+.gyro-chip { white-space: nowrap; }
+.gyro-chip b { color: rgb(var(--accent-rgb)); }
+/* Later iOS launches: the same chip, as a button to relink. */
+.gyro-relink { cursor: pointer; -webkit-appearance: none; appearance: none; touch-action: manipulation; }
+.gyro-relink:active { scale: 0.96; }
+.gyro-chip.online { border-color: rgb(var(--accent-rgb)); box-shadow: 0 0 40px rgba(var(--accent-rgb), 0.5); }
+
+/* Settings > Language: the swatch buttons, with a code tag for the dot. */
+.lang-option::before {
+    content: attr(data-code);
+    width: auto;
+    height: auto;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font: 700 10px/1 var(--font-mono);
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: none;
+}
+.lang-option.active::before { color: #00151a; background: rgb(var(--accent-rgb)); }
+
+/* Settings > Tilt depth: link status and Sync. */
+.tilt-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: -2px 0 6px 26px;
+    font: 400 11.5px/1.4 var(--font-mono);
+    color: var(--text-muted);
+}
+.tilt-link span { flex: 1; min-width: 0; }
+.tilt-sync {
+    flex: none;
+    min-height: 32px;
+    padding: 0 14px;
+    font: 700 11px/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    color: #00151a;
+    background: rgb(var(--accent-rgb));
+    border: 0;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    cursor: pointer;
+}
+.tilt-sync[hidden] { display: none; }
+
+/* Short phones (iPhone SE): the icons start higher, so the card covers the
+   clock instead for the few seconds it is up. */
+@media (max-height: 760px) {
+    .gyro-card { top: calc(env(safe-area-inset-top, 0px) + 16px); }
+}
+.gyro-chip i { width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--accent-rgb)); box-shadow: 0 0 10px rgb(var(--accent-rgb)); animation: gyro-pulse 1s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+    .gyro-card, .gyro-chip, .gyro-ring, .gyro-orbit, .gyro-phone, .gyro-sync, .gyro-chip i { animation: none !important; }
+}
+
+/* ---------------------------------------------------------- icon grid */
+
+.desktop-icons {
+    position: absolute;
+    z-index: 3;
+    top: 18px;
+    left: 14px;
+    bottom: calc(var(--bar) + 18px);
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(auto-fill, 108px);
+    grid-auto-columns: 96px;
+    gap: 4px 6px;
+    align-content: start;
+}
+
+.desktop-icons .icon {
+    position: static;
+    width: 96px;
+    height: 108px;
+    padding: 10px 4px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    transform: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+/* Every icon sits on the same glass tile, so mismatched artwork reads as a set. */
+.desktop-icons .icon img {
+    width: 58px;
+    height: 58px;
+    padding: 9px;
+    box-sizing: border-box;
+    object-fit: contain;
+    border-radius: 16px;
+    background:
+        linear-gradient(160deg, rgba(var(--accent-rgb), 0.12), transparent 55%),
+        linear-gradient(180deg, rgba(20, 28, 40, 0.92), rgba(6, 9, 15, 0.94));
+    border: 1px solid rgba(var(--accent-rgb), 0.28);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: transform 0.18s var(--ease-out), box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.desktop-icons .icon:hover,
+.desktop-icons .icon:focus-visible {
+    background: rgba(var(--accent-rgb), 0.08);
+    border-color: rgba(var(--accent-rgb), 0.25);
+    outline: none;
+}
+.desktop-icons .icon:hover img,
+.desktop-icons .icon:focus-visible img {
+    transform: translateY(-2px);
+    border-color: rgba(var(--accent-rgb), 0.7);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 22px rgba(var(--accent-rgb), 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.desktop-icons .icon:active img { transform: scale(0.95); }
+
+.desktop-icons .icon-label {
+    max-width: 100%;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    color: #f2fbff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: none;
+    border: 0;
+    text-shadow: 0 1px 2px #000, 0 0 10px rgba(0, 0, 0, 0.95);
+}
+
+/* --------------------------------------------------------- status widget */
+
+.home-widget {
+    position: absolute;
+    z-index: 3;
+    top: 20px;
+    right: 20px;
+    width: 272px;
+    padding: 18px 20px 16px;
+    color: var(--text);
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.hw-time {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: #fff;
+    text-shadow: 0 0 24px rgba(var(--accent-rgb), 0.35);
+    font-variant-numeric: tabular-nums;
+}
+/* Big hours:minutes, with seconds over AM/PM in a narrow column beside them. */
+.hw-time { display: flex; align-items: stretch; font-variant-numeric: tabular-nums; }
+.hw-tail {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-left: 0.14em;
+    padding: 0.1em 0 0.08em;
+}
+.hw-sec {
+    min-width: 2ch;
+    font-size: 0.42em;
+    font-weight: 600;
+    line-height: 1;
+    color: rgb(var(--accent-rgb));
+    text-shadow: 0 0 14px rgba(var(--accent-rgb), 0.55);
+}
+.hw-time small { font-size: 0.3em; font-weight: 600; line-height: 1; letter-spacing: 0.08em; color: var(--text-muted); }
+
+.hw-date {
+    margin: 6px 0 14px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.hw-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.hw-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 30px;
+    padding: 0 11px;
+    font-size: 12px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.hw-chip:hover { border-color: var(--line-strong); background: rgba(var(--accent-rgb), 0.12); }
+.hw-chain i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-muted);
+}
+.hw-chain.hw-live i {
+    background: var(--ok);
+    box-shadow: 0 0 0 0 rgba(var(--ok-rgb), 0.6);
+    animation: hw-pulse 2s ease-out infinite;
+}
+@keyframes hw-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(var(--ok-rgb), 0.6); }
+    100% { box-shadow: 0 0 0 8px rgba(var(--ok-rgb), 0); }
+}
+
+/* ------------------------------------------------------------- taskbar */
+
+.taskbar {
+    z-index: 1500;
+    height: var(--bar);
+    padding: 0 12px 0 8px;
+    gap: 10px;
+    background: linear-gradient(180deg, rgba(10, 14, 22, 0.7), rgba(4, 6, 11, 0.88));
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    border-top: 1px solid rgba(var(--accent-rgb), 0.2);
+    box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* A thin signal line: accent into hot pink into violet. */
+.taskbar::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent) 18%, var(--hot) 55%, var(--violet) 82%, transparent);
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.start-menu {
+    width: auto;
+    height: 38px;
+    padding: 0 18px 0 13px;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+    background:
+        linear-gradient(135deg, rgba(var(--accent-rgb), 0.28), rgba(var(--hot-rgb), 0.22));
+    border: 1px solid rgba(var(--accent-rgb), 0.55);
+    border-radius: 0;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    box-shadow: inset 0 0 18px rgba(var(--accent-rgb), 0.18);
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.start-menu:hover,
+.start-menu.active {
+    background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.45), rgba(var(--hot-rgb), 0.35));
+    box-shadow: inset 0 0 22px rgba(var(--accent-rgb), 0.35);
+}
+
+.start-mark {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    background: linear-gradient(135deg, var(--accent), var(--hot));
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    box-shadow: 0 0 10px var(--accent);
+    transition: transform 0.3s var(--ease-out);
+}
+.start-menu.active .start-mark { transform: rotate(45deg); }
+
+.os-name {
+    margin-left: 6px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #fff;
+    white-space: nowrap;
+}
+.os-name span { color: var(--accent); text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.8); }
+
+.taskbar-windows { gap: 6px; }
+
+.taskbar-window {
+    position: relative;
+    height: 36px;
+    padding: 0 14px;
+    font-size: 12px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+}
+.taskbar-window::after {
+    content: "";
+    position: absolute;
+    left: 30%;
+    right: 30%;
+    bottom: 3px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+}
+.taskbar-window:hover { background: rgba(var(--accent-rgb), 0.14); border-color: var(--line-strong); }
+.taskbar-window.minimized { border-style: solid; opacity: 0.6; }
+.taskbar-window.minimized::after { background: var(--text-muted); box-shadow: none; left: 44%; right: 44%; }
+
+.taskbar-right { gap: 14px; padding-right: 6px; }
+
+.taskbar-ticker {
+    height: 30px;
+    padding: 0 12px;
+    font-size: 12px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+.taskbar-ticker:hover { border-color: var(--line-strong); text-shadow: none; background: rgba(var(--accent-rgb), 0.12); }
+
+.taskbar-date { font-size: 12px; color: var(--text-muted); opacity: 1; }
+
+#clock {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------- start menu */
+
+.start-menu-dropdown {
+    bottom: calc(var(--bar) + 10px);
+    left: 8px;
+    width: 300px;
+    max-height: calc(100dvh - var(--bar) - 30px);
+    overflow-y: auto;
+    padding: 10px;
+    box-sizing: border-box;
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 40px rgba(var(--accent-rgb), 0.1);
+    transform-origin: bottom left;
+}
+.start-menu-dropdown.open {
+    display: grid;
+    gap: 2px;
+    animation: os-pop 0.18s var(--ease-out);
+}
+
+.start-menu-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 6px 14px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+}
+.start-avatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    color: #04070b;
+    background: linear-gradient(135deg, var(--accent), var(--hot));
+    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.start-who { display: grid; gap: 2px; min-width: 0; }
+.start-who strong { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: #fff; }
+.start-who small { font-size: 11px; color: var(--text-muted); }
+
+.start-menu-section { padding: 0; border-bottom: 0; }
+.start-menu-music {
+    gap: 10px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+.music-controls button {
+    width: 30px;
+    height: 30px;
+    color: var(--text);
+    background: rgba(var(--accent-rgb), 0.1);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+.music-controls button:hover { background: rgba(var(--accent-rgb), 0.25); }
+.music-info { color: var(--text-muted); font-size: 11px; }
+
+.start-menu-divider { height: 1px; margin: 6px 4px; background: var(--line); border: 0; }
+
+.start-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 42px;
+    padding: 6px 10px;
+    box-sizing: border-box;
+    font-size: 13px;
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition: background 0.12s ease, border-color 0.12s ease;
+}
+.start-menu-item:hover,
+.start-menu-item:focus-visible {
+    background: rgba(var(--accent-rgb), 0.12);
+    border: 1px solid rgba(var(--accent-rgb), 0.3);
+    color: #fff;
+    outline: none;
+}
+.start-menu-item img { width: 22px; height: 22px; margin: 0; object-fit: contain; }
+.start-menu-item:last-child:hover { background: rgba(var(--hot-rgb), 0.16); border-color: rgba(var(--hot-rgb), 0.45); }
+
+/* -------------------------------------------------------------- windows */
+
+.explorer,
+.app-window,
+.music-player {
+    color: var(--text);
+    background: linear-gradient(180deg, rgba(12, 18, 28, 0.9), rgba(5, 8, 13, 0.94));
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    border: 1px solid rgba(var(--accent-rgb), 0.24);
+    border-radius: var(--r-win);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    animation: os-window 0.2s var(--ease-out);
+}
+
+.app-window.focused {
+    border-color: rgba(var(--accent-rgb), 0.5);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(var(--accent-rgb), 0.12), 0 0 44px rgba(var(--accent-rgb), 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Header + scrolling body as a column, so content never hides under the bar. */
+.explorer[style*="block"],
+.settings-window[style*="block"] {
+    display: flex !important;
+    flex-direction: column;
+}
+.explorer-content {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    color: var(--text);
+}
+
+.window-header,
+.explorer-header,
+.player-header {
+    flex: none;
+    min-height: 46px;
+    padding: 0 8px 0 16px;
+    box-sizing: border-box;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.14), rgba(var(--hot-rgb), 0.05) 60%, transparent);
+    border-bottom: 1px solid var(--line);
+}
+.app-window:not(.focused) .window-header { color: var(--text-muted); background: rgba(255, 255, 255, 0.02); }
+
+.window-header > span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.window-header > span:first-child::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex: none;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    transform: rotate(45deg);
+}
+.app-window:not(.focused) .window-header > span:first-child::before { background: var(--text-muted); box-shadow: none; }
+
+.window-buttons { gap: 4px; }
+.window-buttons button,
+.explorer-header .window-buttons button,
+.player-header .window-buttons button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid transparent;
+    border-radius: 9px;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+.window-buttons button:hover { color: var(--accent); background: rgba(var(--accent-rgb), 0.16); }
+.window-buttons button[data-close]:hover { color: #fff; background: var(--hot); box-shadow: 0 0 16px rgba(var(--hot-rgb), 0.55); }
+
+/* Resize grip: a quiet corner instead of a solid triangle. */
+.explorer::after {
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, transparent 55%, rgba(var(--accent-rgb), 0.4) 55%, rgba(var(--accent-rgb), 0.4) 62%, transparent 62%, transparent 75%, rgba(var(--accent-rgb), 0.4) 75%, rgba(var(--accent-rgb), 0.4) 82%, transparent 82%);
+    opacity: 1;
+}
+
+.app-window.fullscreen {
+    inset: 0 0 var(--bar) 0 !important;
+    border-radius: 0;
+    border-width: 0;
+    z-index: 1400 !important;
+}
+
+/* ------------------------------------------------------- window insides */
+
+.explorer-content h2,
+.folder-content h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #fff;
+}
+
+.folder {
+    padding: 10px 4px;
+    border-radius: 12px;
+    color: var(--text);
+    transition: background 0.15s ease;
+}
+.folder:hover { background: rgba(var(--accent-rgb), 0.1); }
+.folder::before { display: none; }
+.folder img { filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5)); }
+.folder-label { display: block; margin-top: 8px; padding: 0; font-size: 12px; color: var(--text); background: none; border: 0; box-shadow: none; text-shadow: none; }
+
+/* The content box is a wrapping flex row; every section takes the full row. */
+.folder-container, .folder-content { flex: 1 1 100%; min-width: 0; }
+.folder-content p { color: var(--text); line-height: 1.65; }
+.folder-content p a { color: var(--accent); }
+
+.back-button {
+    display: inline-flex;
+    width: auto;
+    margin-bottom: 12px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: none;
+    text-shadow: none;
+}
+.back-button:hover { border-color: var(--line-strong); background: rgba(var(--accent-rgb), 0.12); }
+
+.project-thumb { border-radius: 12px; border-color: var(--line); }
+.project-item:hover .project-thumb { border-color: var(--line-strong); box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.2); }
+.project-label { margin-top: 8px; padding: 0; color: var(--text); font-size: 12px; background: none; text-shadow: none; }
+
+/* RougeChain panel: header and sections each take the full row (the
+   content box is a wrapping flex row, which left the header off-centre). */
+.rougecoin-header, .rougecoin-sections { flex: 1 1 100%; min-width: 0; }
+.rougecoin-header { border-bottom-color: var(--line); }
+.rougecoin-header h2 { font-family: var(--font-display); font-size: 28px; letter-spacing: 0.02em; color: #fff; }
+.rougecoin-tagline { color: var(--text-muted); font-style: normal; }
+.rougecoin-tagline strong { color: var(--accent); font-style: normal; }
+.rougecoin-section {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+.rougecoin-section h3 {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    border-bottom-color: var(--line);
+}
+.rougecoin-section h3 .ico { color: var(--accent); }
+.market-item { background: rgba(0, 0, 0, 0.25); border-color: var(--line); border-radius: 10px; }
+.market-value { font-family: var(--font-display); font-size: clamp(14px, 3.6vw, 18px); font-weight: 600; color: #fff; }
+.chain-cta a { border-radius: 0; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); font-family: var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.chain-cta-buy { background: linear-gradient(135deg, var(--accent), var(--hot)); border: 0; color: #04070b; }
+.eco-item, .rougecoin-link, .repo-row { border-radius: 10px; }
+
+/* Terminal */
+.terminal-window { background: linear-gradient(180deg, rgba(4, 8, 12, 0.94), rgba(2, 4, 7, 0.97)); border-radius: var(--r-win); }
+.terminal-body { font-size: 13.5px; }
+.term-input-row { border-top-color: var(--line); }
+
+/* Settings */
+.settings-window { background: linear-gradient(180deg, rgba(12, 18, 28, 0.92), rgba(5, 8, 13, 0.96)); border-radius: var(--r-win); }
+.settings-body h3 { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.18em; }
+.theme-swatch { border-radius: 10px; min-height: 40px; }
+
+/* Music player: the theme, not the old yellow-on-grey. */
+.music-player { width: min(360px, 92vw); }
+.player-header { color: var(--text); border-bottom: 1px solid var(--line); }
+.visualization { height: 88px; background: rgba(0, 0, 0, 0.35); border-bottom: 1px solid var(--line); }
+.track-info { padding: 10px 14px; font-size: 13px; color: #fff; background: none; border-bottom: 1px solid var(--line); }
+.controls { gap: 8px; padding: 10px 14px; align-items: center; background: none; border-bottom: 1px solid var(--line); }
+.controls button {
+    width: 40px;
+    height: 40px;
+    color: var(--text);
+    background: rgba(var(--accent-rgb), 0.1);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+.controls button[data-play-toggle] { color: #04070b; background: linear-gradient(135deg, var(--accent), var(--hot)); border: 0; }
+.controls button:hover { border-color: var(--line-strong); }
+#volumeSlider { flex: 1; accent-color: var(--accent); }
+.playlist { max-height: 240px; }
+.playlist-item { font-size: 12.5px; padding: 9px 14px; }
+
+/* ------------------------------------------------------ modals and tour */
+
+.modal {
+    z-index: 1600;
+    min-width: min(360px, calc(100vw - 32px));
+    padding: 24px;
+    color: var(--text);
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), 0 0 50px rgba(var(--accent-rgb), 0.15);
+}
+.modal p { color: var(--text); }
+.modal-button {
+    min-width: 110px;
+    min-height: 40px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--text);
+    text-shadow: none;
+    background: rgba(var(--accent-rgb), 0.1);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    box-shadow: none;
+}
+.modal-button:first-child { color: #04070b; background: linear-gradient(135deg, var(--accent), var(--hot)); border: 0; }
+
+.tooltip {
+    z-index: 1700;
+    color: var(--text);
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+}
+
+.power-up-screen { z-index: 9000; }
+.shutdown-screen { z-index: 8000; }
+.power-up-title { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.24em; }
+
+/* ------------------------------------------------------------ motion */
+
+@keyframes os-window {
+    from { opacity: 0; transform: translateY(10px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes os-pop {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes os-sheet {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ================================================================== *
+ * Phones: a home screen, a dock, and windows as full-screen sheets
+ * ================================================================== */
+
+@media (max-width: 720px) {
+    :root {
+        --bar: calc(64px + env(safe-area-inset-bottom, 0px));
+        --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    /* Fixed backgrounds jank on mobile Safari; the page does not scroll anyway. */
+    .desktop { background-attachment: scroll; }
+
+    /* Lock-screen header: big clock, date, live chips. */
+    .home-widget {
+        top: calc(var(--safe-top) + 28px);
+        left: 20px;
+        right: 20px;
+        width: auto;
+        padding: 0;
+        text-align: center;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+    .hw-time { justify-content: center; font-size: clamp(64px, 20vw, 84px); font-weight: 500; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6), 0 0 30px rgba(var(--accent-rgb), 0.3); }
+    .hw-date { margin: 8px 0 16px; font-size: 13px; color: rgba(255, 255, 255, 0.8); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
+    .hw-chips { justify-content: center; }
+    .hw-chip {
+        min-height: 34px;
+        padding: 0 14px;
+        font-size: 12.5px;
+        background: rgba(8, 12, 19, 0.6);
+        -webkit-backdrop-filter: var(--blur);
+        backdrop-filter: var(--blur);
+    }
+
+    /* App grid: four across, like a phone. */
+    .desktop-icons {
+        top: auto;
+        left: 12px;
+        right: 12px;
+        bottom: calc(var(--bar) + 18px);
+        grid-auto-flow: row;
+        grid-template-rows: none;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-columns: auto;
+        grid-auto-rows: 100px;
+        gap: 6px 4px;
+        align-content: end;
+    }
+    .desktop-icons .icon { width: auto; height: 100px; padding: 6px 0 4px; gap: 8px; }
+    .desktop-icons .icon img { width: 62px; height: 62px; padding: 10px; border-radius: 18px; }
+    .desktop-icons .icon:hover { background: none; border-color: transparent; }
+    .desktop-icons .icon-label { font-size: 11.5px; }
+
+    /* The taskbar becomes a dock. */
+    .taskbar {
+        height: var(--bar);
+        padding: 0 14px env(safe-area-inset-bottom, 0px);
+        gap: 12px;
+    }
+    .start-menu { height: 44px; padding: 0 18px 0 14px; }
+    .taskbar-ticker, .taskbar-date { display: none; }
+    .taskbar-right { padding-right: 0; }
+    #clock { font-size: 17px; }
+
+    /* Start menu: a bottom sheet with thumb-sized rows. */
+    .start-menu-dropdown {
+        left: 8px;
+        right: 8px;
+        width: auto;
+        bottom: calc(var(--bar) + 8px);
+        max-height: calc(100dvh - var(--bar) - var(--safe-top) - 24px);
+        padding: 12px;
+        border-radius: 22px;
+        transform-origin: bottom center;
+    }
+    .start-menu-dropdown.open { grid-template-columns: 1fr 1fr; gap: 6px; animation-name: os-sheet; }
+    .start-menu-user, .start-menu-section, .start-menu-divider { grid-column: 1 / -1; }
+    .start-menu-divider { display: none; }
+    .start-menu-item {
+        min-height: 54px;
+        font-size: 14px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+    }
+
+    /* Every window is a sheet between the status area and the dock. */
+    .explorer,
+    .app-window,
+    .music-player {
+        position: fixed !important;
+        top: calc(var(--safe-top) + 10px) !important;
+        left: 8px !important;
+        right: 8px !important;
+        bottom: calc(var(--bar) + 8px) !important;
+        width: auto !important;
+        height: auto !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: none !important;
+        max-height: none !important;
+        transform: none !important;
+        resize: none;
+        border-radius: 20px;
+        animation: os-sheet 0.26s var(--ease-out);
+    }
+    /* Short windows sit on the dock instead of stretching to the top. */
+    .music-player,
+    .settings-window {
+        top: auto !important;
+        max-height: calc(100dvh - var(--bar) - var(--safe-top) - 24px) !important;
+        overflow-y: auto;
+    }
+    .app-window.fullscreen { inset: calc(var(--safe-top) + 10px) 8px calc(var(--bar) + 8px) 8px !important; border-radius: 20px; border-width: 1px; }
+
+    .window-header,
+    .explorer-header,
+    .player-header { min-height: 54px; cursor: default; font-size: 13px; }
+    .window-buttons button,
+    .explorer-header .window-buttons button,
+    .player-header .window-buttons button { width: 40px; height: 40px; min-width: 40px; min-height: 40px; font-size: 16px; border-radius: 12px; }
+    /* Sheets are already full-screen. (Matched by its action, not its
+       aria-label, which is translated.) */
+    .window-buttons button[onclick^="toggleFullScreenWindow"] { display: none; }
+    .explorer::after { display: none; }
+
+    .terminal-window, .settings-window, .explorer, #rougeCoinInterface { width: auto; height: auto; }
+    .terminal-body { font-size: 13px; }
+
+    .modal { width: calc(100vw - 32px); box-sizing: border-box; }
+}
+
+/* Phones: the chat row stacks, handle on top, so Send stays on screen. */
+@media (max-width: 720px) {
+    .chat-input { flex-wrap: wrap; }
+    #nameInput { flex: 1 1 100%; width: auto; }
+    #messageInput { flex: 1 1 0; min-width: 0; }
+}
+
+/* Most phones: "Dead Circuit" is the longest label and must fit whole. */
+@media (max-width: 400px) {
+    .desktop-icons .icon-label { font-size: 11px; letter-spacing: -0.02em; }
+}
+
+/* Small phones (iPhone SE and narrower). */
+@media (max-width: 360px) {
+    .desktop-icons .icon img { width: 56px; height: 56px; padding: 9px; border-radius: 16px; }
+    /* Two short lines rather than a clipped name. */
+    .desktop-icons .icon-label {
+        font-size: 10.5px;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.1;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+    .hw-chip { padding: 0 11px; font-size: 11.5px; }
+}
+
+/* Short phones in landscape: no room for the big clock. */
+@media (max-width: 720px) and (max-height: 560px) {
+    .home-widget { display: none; }
+    .desktop-icons { top: 12px; align-content: start; overflow-y: auto; }
+}
+
+/* ------------------------------------------------- calls to action */
+
+/* Buttons that say what happens next: project cards, Spotlight, About. */
+.cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 14px;
+    font: 600 12.5px/1 var(--font-display);
+    letter-spacing: 0.04em;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, scale 0.12s ease;
+}
+.cta:hover { background: rgba(var(--accent-rgb), 0.12); border-color: rgba(var(--accent-rgb), 0.7); }
+.cta:active { scale: 0.96; }
+.cta:focus-visible { outline: 2px solid rgb(var(--accent-rgb)); outline-offset: 2px; }
+.cta-primary {
+    color: #00151a;
+    background: rgb(var(--accent-rgb));
+    border-color: transparent;
+    box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.35);
+}
+.cta-primary:hover { background: rgb(var(--accent-rgb)); box-shadow: 0 0 26px rgba(var(--accent-rgb), 0.6); }
+
+/* Projects folder: cards instead of bare tiles. */
+.projects-intro { margin: -4px 0 14px; font-size: 13px; color: var(--text-muted); }
+.project-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+    gap: 10px;
+}
+.project-card {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+.project-card:hover { border-color: var(--line-strong); background: rgba(var(--accent-rgb), 0.05); }
+.project-card-thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.3); }
+.project-card-body { min-width: 0; }
+.project-card-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 4px;
+    font: 700 15px/1.2 var(--font-display);
+    letter-spacing: 0.03em;
+    color: #fff;
+}
+.project-card-name .status-badge { position: static; font-size: 10px; }
+.project-card-blurb { font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }
+/* The buttons use the card's full width, under the picture too. */
+.project-card-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: -2px; }
+
+/* About Me: what to do next. */
+.about-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+.about-cta-label {
+    flex-basis: 100%;
+    margin-top: 8px;
+    font: 600 10.5px/1 var(--font-mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* Spotlight: on the desktop, the lower half of the status card. */
+.hw-spot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); text-align: left; }
+.hw-spot[hidden] { display: none; }
+.spot-card {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 4px 10px;
+    align-items: center;
+}
+.spot-thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.3); }
+.spot-copy { min-width: 0; }
+.spot-kicker { margin: 0 0 2px; font: 600 9.5px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgb(var(--accent-rgb)); }
+.spot-name { margin: 0; font: 700 14px/1.2 var(--font-display); letter-spacing: 0.03em; color: #fff; }
+.spot-pitch {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: var(--text-muted);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+.spot-cta { grid-column: 1 / -1; margin-top: 8px; width: 100%; }
+.spot-in-next { animation: spot-in-next 0.35s cubic-bezier(.2, .8, .2, 1); }
+.spot-in-prev { animation: spot-in-prev 0.35s cubic-bezier(.2, .8, .2, 1); }
+@keyframes spot-in-next { from { opacity: 0; translate: 16px 0; } }
+@keyframes spot-in-prev { from { opacity: 0; translate: -16px 0; } }
+.spot-dots { display: flex; justify-content: center; gap: 2px; margin-top: 8px; }
+.spot-dots button {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+.spot-dots button::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.28);
+    transition: width 0.2s ease, background 0.2s ease;
+}
+.spot-dots button.active::before { width: 14px; background: rgb(var(--accent-rgb)); }
+
+/* Phones: a glass strip under the chips, the button beside the words. */
+@media (max-width: 720px) {
+    .hw-spot {
+        max-width: 400px;
+        margin: 14px auto 0;
+        padding: 10px 10px 4px 10px;
+        background: rgba(8, 12, 19, 0.62);
+        -webkit-backdrop-filter: var(--blur);
+        backdrop-filter: var(--blur);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        touch-action: pan-y;
+    }
+    .spot-card { grid-template-columns: 44px minmax(0, 1fr) auto; }
+    .spot-cta { grid-column: auto; width: auto; margin-top: 0; padding: 0 12px; }
+    .spot-pitch { -webkit-line-clamp: 1; }
+    .spot-dots { margin-top: 2px; }
+    /* Short phones: a slimmer strip (swipe still moves it), else none. */
+    .hw-spot.spot-tight { margin-top: 10px; padding: 7px 8px; }
+    .hw-spot.spot-tight .spot-card { grid-template-columns: 34px minmax(0, 1fr) auto; }
+    .hw-spot.spot-tight .spot-thumb { width: 34px; height: 34px; border-radius: 8px; }
+    .hw-spot.spot-tight .spot-pitch,
+    .hw-spot.spot-tight .spot-dots { display: none; }
+    .hw-spot.spot-tight .spot-cta { min-height: 32px; }
+    .hw-spot.spot-gone { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spot-in-next, .spot-in-prev { animation: none; }
+}

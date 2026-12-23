@@ -2,17 +2,19 @@
  * Taskbar module - clock, open-window buttons and a live XRGE ticker.
  */
 import { fetchXrgeMarket, MarketStatus, formatUsd, formatChange } from '../web3/market.js';
+import { fetchChainStatus } from '../web3/rougechain.js';
+import { t, num, LOCALE } from '../../i18n/i18n.js';
 
 const TICKER_REFRESH_MS = 60_000;
 
 // Windows that can appear as taskbar buttons, with their display names.
 const WINDOW_TITLES = {
-    explorer: 'Files',
-    musicPlayer: 'Music',
-    rougeCoinInterface: 'RougeCoin',
-    rougeChainInterface: 'RougeChain',
+    explorer: t('ui.apps.files'),
+    musicPlayer: t('ui.apps.music'),
+    rougeCoinInterface: 'RougeChain',
     terminal: 'term.exe',
-    settingsPanel: 'Settings'
+    settingsPanel: t('ui.apps.settings'),
+    netrun: 'netrun.exe'
 };
 
 const openWindows = new Set();
@@ -23,15 +25,54 @@ function updateClock() {
     if (!clock) return;
 
     const now = new Date();
-    clock.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    clock.title = now.toLocaleDateString([], {
+    clock.textContent = now.toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' });
+    clock.title = now.toLocaleDateString(LOCALE, {
         weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
     });
 
     const date = document.getElementById('taskbarDate');
     if (date) {
-        date.textContent = now.toLocaleDateString([], { month: 'short', day: 'numeric' });
+        date.textContent = now.toLocaleDateString(LOCALE, { month: 'short', day: 'numeric' });
     }
+
+    // The status widget (desktop card, phone home screen).
+    // Hours and minutes large; seconds and AM/PM (where the locale has it)
+    // stacked small beside them.
+    const homeTime = document.querySelector('[data-home-time]');
+    if (homeTime) {
+        const parts = new Intl.DateTimeFormat(LOCALE, { hour: '2-digit', minute: '2-digit' }).formatToParts(now);
+        const period = parts.find(part => part.type === 'dayPeriod')?.value;
+        const main = document.createElement('span');
+        main.className = 'hw-main';
+        main.textContent = parts.filter(part => part.type !== 'dayPeriod').map(part => part.value).join('').trim();
+
+        const tail = document.createElement('span');
+        tail.className = 'hw-tail';
+        const seconds = document.createElement('span');
+        seconds.className = 'hw-sec';
+        seconds.textContent = String(now.getSeconds()).padStart(2, '0');
+        tail.append(seconds);
+        if (period) {
+            const small = document.createElement('small');
+            small.textContent = period;
+            tail.append(small);
+        }
+        homeTime.replaceChildren(main, tail);
+        homeTime.setAttribute('aria-label', now.toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+    }
+    const homeDate = document.querySelector('[data-home-date]');
+    if (homeDate) homeDate.textContent = now.toLocaleDateString(LOCALE, { weekday: 'long', month: 'long', day: 'numeric' });
+}
+
+/** Block height on the status widget; says "mainnet" when the node is quiet. */
+async function updateChainChip() {
+    const chip = document.querySelector('[data-home-chain]');
+    if (!chip) return;
+    const status = await fetchChainStatus();
+    chip.textContent = status && Number.isFinite(status.height)
+        ? t('ui.home.block', { height: num(status.height) })
+        : t('ui.home.mainnet');
+    chip.closest('.hw-chain')?.classList.toggle('hw-live', Boolean(status));
 }
 
 /** Repaints the row of buttons for currently open windows. */
@@ -81,9 +122,10 @@ async function updateTicker() {
     if (status !== MarketStatus.OK) {
         ticker.textContent = 'XRGE --';
         ticker.className = 'taskbar-ticker';
+        mirrorTicker(ticker);
         ticker.title = status === MarketStatus.NO_PAIR
-            ? 'No indexed liquidity pool for XRGE yet.'
-            : 'Market data source unreachable.';
+            ? t('ui.taskbar.tickerNoPair')
+            : t('ui.taskbar.tickerOffline');
         return;
     }
 
@@ -98,7 +140,16 @@ async function updateTicker() {
     change.textContent = ` ${formatChange(market.change24h)}`;
 
     ticker.append(symbol, price, change);
-    ticker.title = 'RougeCoin, live from DEXScreener. Click to open the panel.';
+    ticker.title = t('ui.taskbar.tickerLive');
+    mirrorTicker(ticker);
+}
+
+/** Copies the taskbar ticker onto the status widget. */
+function mirrorTicker(ticker) {
+    const chip = document.querySelector('[data-home-xrge]');
+    if (!chip) return;
+    chip.replaceChildren(...[...ticker.childNodes].map(node => node.cloneNode(true)));
+    if (!ticker.childElementCount) chip.textContent = ticker.textContent;
 }
 
 /** Wires the taskbar up to window open/close events. */
@@ -108,6 +159,9 @@ export function initTaskbar() {
 
     updateTicker();
     setInterval(updateTicker, TICKER_REFRESH_MS);
+
+    updateChainChip();
+    setInterval(updateChainChip, TICKER_REFRESH_MS);
 
     document.addEventListener('window:opened', event => {
         openWindows.add(event.detail.id);
