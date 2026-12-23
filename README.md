@@ -38,6 +38,11 @@ the music player and the token panel all read from it.
 | Token contract addresses | `TOKENS` |
 | RougeChain endpoints and specs | `ROUGECHAIN` |
 | Apps listed in the RougeChain window | `ECOSYSTEM` |
+
+A `PROJECTS` entry carries one of `banner` (wide key art, rendered at its
+own aspect ratio), `icon` (a square bitmap) or `sprite` (an id in the inline
+SVG sprite), plus an optional `status` of `live`, `soon`, `wip` or
+`archived`.
 | Where XRGE can be bought | `BUY_LINKS` |
 
 Adding a project is one entry in `PROJECTS`; it appears in the Projects folder
@@ -85,6 +90,7 @@ everything; notable commands:
 | `projects`, `links` | the same data the explorer shows |
 | `xrge` | live RougeCoin market data |
 | `chain` | live RougeChain node status |
+| `game` | Gltch Runner, on Steam |
 | `apps` | apps running on RougeChain |
 | `neofetch` | system summary |
 | `theme <name>` | `ice`, `acid`, `magenta`, `amber` |

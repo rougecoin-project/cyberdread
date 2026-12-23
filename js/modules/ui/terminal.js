@@ -159,6 +159,24 @@ const COMMANDS = {
         }
     },
 
+    game: {
+        describe: 'Gltch Runner, on Steam',
+        run() {
+            print('Gltch Runner', 'term-heading');
+            print('  Cyberpunk action RPG by RougeChain Technologies.');
+            print('  You wake in apartment 306 with eleven days missing from');
+            print('  your memory. Take local jobs, follow the trail into Neon');
+            print('  Row, and run contracts with guns, melee and hacking.');
+            print();
+            print('  status      wishlist now, Early Access to come', 'term-muted');
+            print('  play        single-player, plus online and LAN PvP', 'term-muted');
+            print('  platform    Windows', 'term-muted');
+            print();
+            printLink('  Steam', 'https://store.steampowered.com/app/5861490/Gltch_Runner/');
+            printLink('  Store', 'https://store.rougechain.io/gltch-runner');
+        }
+    },
+
     apps: {
         describe: 'apps running on RougeChain',
         run() {

@@ -41,6 +41,13 @@ export const LINKS = [
  */
 export const PROJECTS = [
     {
+        name: 'Gltch Runner',
+        url: 'https://store.steampowered.com/app/5861490/Gltch_Runner/',
+        banner: 'assets/img/gltch-runner.jpg',
+        status: 'soon',
+        blurb: 'Cyberpunk action RPG. Eleven missing days, a city to live in, and contracts to run.'
+    },
+    {
         name: 'RougeChain',
         url: 'https://rougechain.io',
         sprite: 'chain',

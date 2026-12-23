@@ -2038,9 +2038,14 @@ body, html {
 
 /* --- Sprite-backed tiles and desktop icons ------------------------ */
 
+/* border-box so the padding and border sit inside the same 100px box the
+ * image thumbs occupy, rather than adding to it. */
+.project-thumb { box-sizing: border-box; }
+
 .project-sprite {
-    width: 48px;
-    height: 48px;
+    width: 100px;
+    height: 100px;
+    padding: 20px;
     color: var(--accent);
     filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.5));
 }
@@ -2088,3 +2093,30 @@ body, html {
 .rougecoin-link .ico { flex: none; width: 1.05em; height: 1.05em; }
 .market-label .ico { flex: none; }
 .chain-specs .ico { flex: none; color: var(--accent); }
+
+/* A project can supply wide key art instead of a square icon. The tile
+ * grows to match rather than letterboxing the art into a 100px square. */
+.project-item-wide { margin: 10px 14px; }
+
+.project-banner {
+    width: 230px;
+    height: auto;
+    aspect-ratio: 460 / 215;
+    object-fit: cover;
+    padding: 0;
+}
+
+.status-soon { color: var(--warn); }
+
+@media (max-width: 720px) {
+    .project-banner { width: min(230px, 62vw); }
+}
+
+/* Tiles vary in height (the featured banner is taller than a square icon),
+ * so pin rows to the top instead of letting them centre raggedly. */
+#projectsGrid,
+#linksGrid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
