@@ -10,6 +10,7 @@ const WINDOW_TITLES = {
     explorer: 'Files',
     musicPlayer: 'Music',
     rougeCoinInterface: 'RougeCoin',
+    rougeChainInterface: 'RougeChain',
     terminal: 'term.exe',
     settingsPanel: 'Settings'
 };

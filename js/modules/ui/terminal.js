@@ -5,9 +5,10 @@
  * out of sync with the rest of the desktop.
  */
 import { playSound, SOUNDS } from '../sound.js';
-import { SITE, LINKS, PROJECTS, TOKENS } from '../../data/site-config.js';
+import { SITE, LINKS, PROJECTS, TOKENS, ROUGECHAIN, ECOSYSTEM } from '../../data/site-config.js';
 import { fetchXrgeMarket, MarketStatus, formatUsd, formatCompactUsd, formatChange } from '../web3/market.js';
 import { setTheme, listThemes, getTheme } from './settings.js';
+import { fetchChainState, ChainStatus, formatCount, formatXrge } from '../web3/chain.js';
 
 const HISTORY_KEY = 'dreados:term-history';
 const MAX_HISTORY = 50;
@@ -131,6 +132,47 @@ const COMMANDS = {
         }
     },
 
+    chain: {
+        describe: 'live RougeChain node status',
+        async run() {
+            const pending = print('querying api.rougechain.io...', 'term-muted');
+            const { status, data } = await fetchChainState();
+            pending.remove();
+
+            if (status !== ChainStatus.OK) {
+                print('chain API unreachable.', 'term-error');
+                return;
+            }
+
+            print(`${ROUGECHAIN.name} - ${data.chainId}`, 'term-heading');
+            print(`  height      ${formatCount(data.height)}`);
+            print(`  finalized   ${formatCount(data.finalizedHeight)}`);
+            print(`  validators  ${data.validatorCount === null ? '--' : formatCount(data.activeValidators ?? data.validatorCount) + ' active'}`);
+            print(`  peers       ${formatCount(data.peerCount ?? data.connectedPeers)}`);
+            print(`  base fee    ${formatXrge(data.baseFee, 6)}`);
+            print(`  fees burned ${formatXrge(data.feesBurned, 4)}`);
+            print(`  producing   ${data.producing ? 'yes' : 'no'}`,
+                data.producing ? 'term-ok' : 'term-muted');
+            print();
+            print(`  signatures  ${ROUGECHAIN.signatures}`, 'term-muted');
+            print(`  key xchg    ${ROUGECHAIN.keyExchange}`, 'term-muted');
+        }
+    },
+
+    apps: {
+        describe: 'apps running on RougeChain',
+        run() {
+            let current = null;
+            ECOSYSTEM.forEach(entry => {
+                if (entry.group !== current) {
+                    current = entry.group;
+                    print(current, 'term-heading');
+                }
+                printLink(`  ${entry.name}`, entry.url);
+            });
+        }
+    },
+
     neofetch: {
         describe: 'system summary',
         run() {
@@ -145,6 +187,7 @@ const COMMANDS = {
                 '-----------------',
                 `OS       ${SITE.os} ${SITE.version}`,
                 `Shell    dsh`,
+                `Chain    ${ROUGECHAIN.chainId}`,
                 `Theme    ${getTheme()}`,
                 `Engine   ${navigator.userAgent.includes('Firefox') ? 'Gecko' : 'Blink/WebKit'}`,
                 `Screen   ${window.screen.width}x${window.screen.height}`,

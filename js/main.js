@@ -22,6 +22,7 @@ import { initWindowManager, toggleFullScreenWindow } from './modules/ui/window-m
 import { initTerminal, openTerminal, closeTerminal } from './modules/ui/terminal.js';
 import { initSettings, openSettings, closeSettings } from './modules/ui/settings.js';
 import { initTaskbar } from './modules/ui/taskbar.js';
+import { openRougeChain, closeRougeChain, initRougeChain } from './modules/ui/rougechain.js';
 
 /**
  * Opens the encrypted-access modal.
@@ -68,6 +69,8 @@ Object.assign(window, {
     previousTrack,
     openRougeCoin,
     closeRougeCoin,
+    openRougeChain,
+    closeRougeChain,
     copyContractAddress,
     connectWallet,
     performSwap,
@@ -100,6 +103,7 @@ function initializeApp() {
     initTaskbar();
 
     renderExplorerContent();
+    initRougeChain();
     initExplorerResize();
     initMusicPlayerEventListeners();
     initTerminal();

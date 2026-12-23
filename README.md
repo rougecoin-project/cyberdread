@@ -36,6 +36,9 @@ the music player and the token panel all read from it.
 | Project tiles (`status`: `live`, `wip`, `archived`) | `PROJECTS` |
 | Music player tracks | `PLAYLIST` |
 | Token contract addresses | `TOKENS` |
+| RougeChain endpoints and specs | `ROUGECHAIN` |
+| Apps listed in the RougeChain window | `ECOSYSTEM` |
+| Where XRGE can be bought | `BUY_LINKS` |
 
 Adding a project is one entry in `PROJECTS`; it appears in the Projects folder
 and in the terminal's `projects` command automatically.
@@ -59,11 +62,13 @@ js/
       terminal.js             term.exe — the dsh shell
       settings.js             themes and display/audio preferences
       music-player.js         playback + spectrum visualizer
-      rouge-coin.js           token panel
+      rouge-coin.js           XRGE token panel
+      rougechain.js           live chain panel + ecosystem directory
       chat.js                 message board client
       tooltips.js             first-run tour
     web3/
-      market.js               DEXScreener client
+      market.js               DEXScreener / GeckoTerminal price client
+      chain.js                RougeChain node API client
       wallet.js               EIP-1193 wallet (no dependencies)
       swap.js                 estimates + Uniswap hand-off
 netlify/functions/            chat backend (Netlify Blobs)
@@ -79,6 +84,8 @@ everything; notable commands:
 | `about`, `whoami` | bio and handle |
 | `projects`, `links` | the same data the explorer shows |
 | `xrge` | live RougeCoin market data |
+| `chain` | live RougeChain node status |
+| `apps` | apps running on RougeChain |
 | `neofetch` | system summary |
 | `theme <name>` | `ice`, `acid`, `magenta`, `amber` |
 | `matrix` | digital rain |
@@ -91,28 +98,38 @@ Tab completes, Up/Down walks history, Ctrl+L clears.
   hands off to Uniswap, which quotes and routes the real trade.
 - Market data comes from DEXScreener, falling back to GeckoTerminal (see
   below). When neither has data the UI says so — it never falls back to
-  generated numbers.
+  generated numbers. The same holds for RougeChain: if the node API is
+  unreachable the panel says so rather than showing a stale height.
 - Wallet support is plain EIP-1193 against the injected provider. There is no
   web3.js or WalletConnect dependency.
 
-### XRGE market data
+### XRGE and RougeChain
 
-XRGE lives on **Base** (chain 8453), not Ethereum mainnet:
+XRGE is the native token of **RougeChain**, and an ERC-20 on **Base** (chain
+8453):
 
 | | |
 | --- | --- |
-| Contract | `0x147120faEC9277ec02d957584CFCD92B56A24317` |
-| Pool | XRGE/USDC on Aerodrome, `0x059e10d2…c447d` |
+| Base contract | `0x147120faEC9277ec02d957584CFCD92B56A24317` |
+| Pool | XRGE/USDC on Aerodrome, `0x059e10d2...c447d` |
+| RougeChain | `rougechain-mainnet-1` |
 
-DEXScreener is the primary price source, but it does **not** currently index
-this pool — its liquidity and volume sit below DEXScreener's threshold, and
-its token, pair and search endpoints all return empty for this address. So
-`market.js` falls back to [GeckoTerminal](https://www.geckoterminal.com/base/pools/0x059e10d26c64a63d04e1814f46305210eddc447d),
-which addresses pools directly and does carry it. The panel labels which
-source answered.
+DEXScreener **now indexes the pool** (it did not when the fallback was first
+written — the pool was below its liquidity threshold), so it serves the price
+directly. `market.js` keeps [GeckoTerminal](https://www.geckoterminal.com/base/pools/0x059e10d26c64a63d04e1814f46305210eddc447d)
+as a fallback for if that ever lapses again; the panel labels which source
+answered.
 
-If the pool later gets indexed, DEXScreener wins automatically and the
-fallback goes quiet — no code change needed.
+Live RougeChain data comes from `api.rougechain.io`:
+
+| Endpoint | Used for |
+| --- | --- |
+| `/api/stats` | height, finalized height, base fee, fees burned, chain id |
+| `/api/validators` | validator count and active set |
+| `/api/peers` | peer count |
+
+The three are fetched with `Promise.allSettled`, so one failing endpoint
+degrades a field rather than blanking the window.
 
 ## Deployment
 

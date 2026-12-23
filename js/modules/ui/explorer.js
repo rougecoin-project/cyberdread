@@ -54,7 +54,11 @@ export function hideContent(id) {
 
 /**
  * Builds one project or link tile.
- * @param {{name: string, url: string, icon: string, status?: string, blurb?: string}} entry
+ *
+ * An entry carries either `icon` (a bitmap in assets/img) or `sprite` (an id
+ * in the inline SVG sprite). Sprites keep their stroke colour tied to the
+ * accent theme and need no new image files.
+ * @param {{name: string, url: string, icon?: string, sprite?: string, status?: string, blurb?: string}} entry
  * @returns {HTMLElement}
  */
 function buildTile(entry) {
@@ -64,12 +68,22 @@ function buildTile(entry) {
     tile.target = '_blank';
     tile.rel = 'noopener noreferrer';
 
-    const thumb = document.createElement('img');
-    thumb.className = 'project-thumb';
-    thumb.src = entry.icon;
-    thumb.alt = '';
-    thumb.loading = 'lazy';
-    thumb.decoding = 'async';
+    let thumb;
+    if (entry.sprite) {
+        thumb = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        thumb.setAttribute('class', 'project-thumb project-sprite');
+        thumb.setAttribute('aria-hidden', 'true');
+        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        use.setAttribute('href', `#i-${entry.sprite}`);
+        thumb.appendChild(use);
+    } else {
+        thumb = document.createElement('img');
+        thumb.className = 'project-thumb';
+        thumb.src = entry.icon;
+        thumb.alt = '';
+        thumb.loading = 'lazy';
+        thumb.decoding = 'async';
+    }
 
     const label = document.createElement('div');
     label.className = 'project-label';
@@ -106,7 +120,8 @@ export function renderExplorerContent() {
         LINKS.forEach(link => links.appendChild(buildTile({
             name: link.label,
             url: link.url,
-            icon: link.img
+            icon: link.img,
+            sprite: link.sprite
         })));
     }
 }

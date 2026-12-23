@@ -1872,3 +1872,219 @@ body, html {
 }
 
 .explorer-content { overflow-y: auto; }
+
+/* ================================================================== *
+ * RougeChain panel
+ * ================================================================== */
+
+#rougeChainInterface {
+    width: min(760px, 95vw);
+    height: min(620px, 84vh);
+}
+
+.rougechain-content { padding-bottom: 12px; }
+
+.chain-header {
+    padding: 4px 0 12px;
+    border-bottom: 1px solid rgba(var(--accent-rgb), 0.2);
+    margin-bottom: 12px;
+}
+
+.chain-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 4px;
+}
+
+.chain-mark {
+    width: 1.1em;
+    height: 1.1em;
+    filter: drop-shadow(0 0 6px var(--accent));
+}
+
+.chain-tagline {
+    margin: 0 0 8px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.chain-status-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0;
+    font-size: 11px;
+}
+
+/* A quiet pulse while the node is producing blocks. */
+.chain-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    color: var(--ok);
+    background: rgba(var(--ok-rgb), 0.1);
+    border: 1px solid rgba(var(--ok-rgb), 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 10px;
+}
+
+.chain-live::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: chain-pulse 2s ease-in-out infinite;
+}
+
+.chain-live-off {
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.chain-live-off::before { animation: none; }
+
+@keyframes chain-pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 currentColor; }
+    50%      { opacity: 0.45; box-shadow: 0 0 0 4px rgba(0, 0, 0, 0); }
+}
+
+.chain-why {
+    margin: 0 0 10px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.chain-specs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 6px;
+    font-size: 12px;
+}
+
+.chain-specs li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 9px;
+    background: var(--surface-2);
+    border: 1px solid rgba(var(--accent-rgb), 0.18);
+    border-radius: var(--radius);
+}
+
+.chain-specs strong { color: var(--accent); font-weight: normal; }
+
+/* --- Ecosystem directory ------------------------------------------ */
+
+.eco-group { margin-bottom: 14px; }
+
+.eco-group h4 {
+    margin: 0 0 6px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.eco-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 6px;
+}
+
+.eco-tile {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 10px;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid rgba(var(--accent-rgb), 0.18);
+    border-radius: var(--radius);
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.eco-tile:hover {
+    border-color: var(--accent);
+    background: rgba(var(--accent-rgb), 0.1);
+}
+
+.eco-tile .ico {
+    width: 1.15em;
+    height: 1.15em;
+    margin-top: 2px;
+    color: var(--accent);
+}
+
+.eco-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.eco-body strong { font-size: 12px; font-weight: normal; }
+
+.eco-blurb {
+    font-size: 10px;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+
+/* --- Sprite-backed tiles and desktop icons ------------------------ */
+
+.project-sprite {
+    width: 48px;
+    height: 48px;
+    color: var(--accent);
+    filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.5));
+}
+
+.icon-svg {
+    width: 48px;
+    height: 48px;
+    color: var(--accent);
+    filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.5));
+}
+
+.start-ico {
+    width: 20px;
+    height: 20px;
+    color: var(--accent);
+}
+
+@media (max-width: 720px) {
+    #rougeChainInterface {
+        width: 95vw;
+        height: calc(100dvh - 96px);
+    }
+}
+
+/* .explorer-content is a wrapping flex row (the folder grid needs it), so
+ * direct children size to their content. The chain panel is a single
+ * column of full-width sections, so opt it out. */
+.rougechain-content {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-content: start;
+}
+
+.rougechain-content > .chain-header,
+.rougechain-content > .rougecoin-section {
+    width: 100%;
+    flex: none;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+}
+
+/* The original markup used Font Awesome <i> elements, which carried their
+ * own spacing. The inline SVG icons need an explicit gap. */
+.rougecoin-link { gap: 9px; }
+.rougecoin-link .ico { flex: none; width: 1.05em; height: 1.05em; }
+.market-label .ico { flex: none; }
+.chain-specs .ico { flex: none; color: var(--accent); }

@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
     <title>CyberDread — {Dread_OS}</title>
-    <meta name="description" content="{Dread_OS} — a cyberpunk desktop in your browser. Music, projects, a working terminal and live RougeCoin (XRGE) market data from Base.">
+    <meta name="description" content="{Dread_OS} — a cyberpunk desktop in your browser. Music, projects, a working terminal, and live data from RougeChain, the post-quantum Layer 1 behind RougeCoin (XRGE).">
     <link rel="canonical" href="https://cyberdread.xyz/">
     <meta name="theme-color" content="#00ffff">
     <meta name="color-scheme" content="dark">
@@ -19,18 +19,19 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{Dread_OS}">
     <meta property="og:title" content="CyberDread — {Dread_OS}">
-    <meta property="og:description" content="A cyberpunk desktop in your browser. Music, projects, a working terminal and live XRGE market data.">
+    <meta property="og:description" content="A cyberpunk desktop in your browser. Music, a working terminal, and live data from RougeChain, the post-quantum Layer 1 behind XRGE.">
     <meta property="og:url" content="https://cyberdread.xyz/">
     <meta property="og:image" content="https://cyberdread.xyz/assets/img/background.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CyberDread — {Dread_OS}">
-    <meta name="twitter:description" content="A cyberpunk desktop in your browser. Music, projects, a working terminal and live XRGE market data.">
+    <meta name="twitter:description" content="A cyberpunk desktop in your browser. Music, a working terminal, and live data from RougeChain, the post-quantum Layer 1 behind XRGE.">
     <meta name="twitter:image" content="https://cyberdread.xyz/assets/img/background.png">
 
     <link rel="preload" as="image" href="assets/img/background.png">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://api.dexscreener.com" crossorigin>
     <link rel="preconnect" href="https://api.geckoterminal.com" crossorigin>
+    <link rel="preconnect" href="https://api.rougechain.io" crossorigin>
 
     <!-- No CDN scripts. This used to pull web3.js 1.8.0 and WalletConnect v1
          (a bridge network shut down in 2023, and never actually called). -->
@@ -53,6 +54,20 @@
         <symbol id="i-droplet" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3s6 6.3 6 10.5a6 6 0 0 1-12 0C6 9.3 12 3 12 3Z"/></symbol>
         <symbol id="i-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1Zm-4 6H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
         <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6l-8-3Z"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 3h3.1l-6.8 7.8L21.8 21h-6.2l-4.9-6.4L5.1 21H2l7.3-8.3L1.9 3h6.4l4.4 5.8L17.5 3Zm-1.1 16.2h1.7L7.7 4.7H5.9l10.5 14.5Z"/></symbol>
+        <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M19.3 5.4A16.9 16.9 0 0 0 15.1 4l-.3.5a12.6 12.6 0 0 1 3.7 1.9A13 13 0 0 0 12 5a13 13 0 0 0-6.5 1.4 12.6 12.6 0 0 1 3.7-1.9L8.9 4a16.9 16.9 0 0 0-4.2 1.4C2.1 9.3 1.4 13 1.7 16.7A17 17 0 0 0 6.9 19l1-1.6a11 11 0 0 1-1.8-.9l.4-.3a12.1 12.1 0 0 0 10.9 0l.4.3a11 11 0 0 1-1.8.9l1 1.6a17 17 0 0 0 5.2-2.3c.4-4.3-.7-7.9-2.9-11.3ZM8.6 14.6c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.8 0c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7 1 .7 2v2.9c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v14h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4V4Zm8 1v14"/></symbol>
+        <symbol id="i-chain" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m12 2 8 4.5v9L12 20l-8-4.5v-9L12 2Zm0 0v18m8-13.5L4 15.5m16 0L4 6.5"/></symbol>
+        <symbol id="i-message" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1Z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 6h18v12H3V6Zm0 0 9 7 9-7"/></symbol>
+        <symbol id="i-photo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 5h18v14H3V5Zm0 11 5-5 4 4 3-3 6 6M8.5 9.5h.01"/></symbol>
+        <symbol id="i-note" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 18V5l11-2v13M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm11-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></symbol>
+        <symbol id="i-bridge" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2 16h20M4 16v-4m16 4v-4M2 12a10 10 0 0 1 20 0M9 16v-3m6 3v-3"/></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+        <symbol id="i-robot" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 9h14v10H5V9Zm7-5v5M9 13h.01M15 13h.01M9 16.5h6M2 12v3m20-3v3"/></symbol>
+        <symbol id="i-server" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 4h18v6H3V4Zm0 10h18v6H3v-6ZM7 7h.01M7 17h.01"/></symbol>
+        <symbol id="i-puzzle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M10 3h4v2.5a1.5 1.5 0 1 0 3 0V3h4v4h-2.5a1.5 1.5 0 1 0 0 3H21v4h-2.5a1.5 1.5 0 1 0 0 3H21v4h-4v-2.5a1.5 1.5 0 1 0-3 0V21h-4v-4H6.5a1.5 1.5 0 1 1 0-3H10v-4H6.5a1.5 1.5 0 1 1 0-3H10V3Z"/></symbol>
         <symbol id="i-users" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M16 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-4A4.5 4.5 0 0 0 3 18.5V20M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM21 20v-1.5a4.5 4.5 0 0 0-3.4-4.4M15.5 3.1a4 4 0 0 1 0 7.8"/></symbol>
     </svg>
 
@@ -109,6 +124,9 @@
                 <button type="button" class="start-menu-item" onclick="openRougeCoin()">
                     <img src="assets/img/rougecoin-icon.png" alt="" width="20" height="20"> RougeCoin
                 </button>
+                <button type="button" class="start-menu-item" onclick="openRougeChain()">
+                    <svg class="ico start-ico" aria-hidden="true"><use href="#i-chain"/></svg> RougeChain
+                </button>
                 <button type="button" class="start-menu-item" onclick="openSettings()">
                     <img src="assets/img/settings-icon.png" alt="" width="20" height="20"> Settings
                 </button>
@@ -147,7 +165,11 @@
             <img src="assets/img/file-icon.png" alt="" width="48" height="48">
             <span class="icon-label">access.exe</span>
         </button>
-        <button type="button" class="icon" style="top: 170px; left: 240px;" onclick="openSettings()">
+        <button type="button" class="icon" style="top: 170px; left: 240px;" onclick="openRougeChain()">
+            <svg class="icon-svg" aria-hidden="true"><use href="#i-chain"/></svg>
+            <span class="icon-label">RougeChain</span>
+        </button>
+        <button type="button" class="icon" style="top: 280px; left: 40px;" onclick="openSettings()">
             <img src="assets/img/settings-icon.png" alt="" width="48" height="48">
             <span class="icon-label">Settings</span>
         </button>
@@ -407,15 +429,19 @@
                             <a href="https://t.me/rougecoinv3" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
                                 <svg class="ico" aria-hidden="true"><use href="#i-telegram"/></svg><span>Telegram community</span>
                             </a>
-                            <a href="https://rougecoin.xyz" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
-                                <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span>rougecoin.xyz</span>
+                            <a href="https://rougecoin.io" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
+                                <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span>rougecoin.io</span>
                             </a>
-                            <a href="https://rougee.io" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
-                                <svg class="ico" aria-hidden="true"><use href="#i-user-plus"/></svg><span>rougee.io</span>
+                            <a href="https://rougechain.io" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
+                                <svg class="ico" aria-hidden="true"><use href="#i-chain"/></svg><span>RougeChain</span>
                             </a>
-                            <a href="https://app.uniswap.org/swap?chain=base&amp;outputCurrency=0x147120faEC9277ec02d957584CFCD92B56A24317"
+                            <a href="https://aerodrome.finance/swap?from=0x833589fcd6edb6e08f4c7c32d4f71b54bda02913&amp;to=0x147120faec9277ec02d957584cfcd92b56a24317&amp;chain0=8453&amp;chain1=8453"
                                target="_blank" rel="noopener noreferrer" class="rougecoin-link buy-link">
-                                <svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg><span>Buy on Uniswap</span>
+                                <svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg><span>Buy on Aerodrome</span>
+                            </a>
+                            <a href="https://www.coinbase.com/price/base-rougecoin-4317"
+                               target="_blank" rel="noopener noreferrer" class="rougecoin-link buy-link">
+                                <svg class="ico" aria-hidden="true"><use href="#i-bank"/></svg><span>Buy on Coinbase</span>
                             </a>
                         </div>
                     </section>
@@ -477,6 +503,108 @@
                         </div>
                     </section>
                 </div>
+            </div>
+        </section>
+
+        <!-- RougeChain -->
+        <section id="rougeChainInterface" class="explorer app-window" style="display: none;" aria-label="RougeChain">
+            <header class="explorer-header window-header">
+                <span>RougeChain</span>
+                <span class="window-buttons">
+                    <button type="button" onclick="toggleFullScreenWindow('rougeChainInterface')" aria-label="Maximize">&#9142;</button>
+                    <button type="button" data-close onclick="closeRougeChain()" aria-label="Close">&#10005;</button>
+                </span>
+            </header>
+            <div class="explorer-content rougechain-content">
+                <div class="chain-header">
+                    <h2>
+                        <svg class="ico chain-mark" aria-hidden="true"><use href="#i-chain"/></svg>
+                        RougeChain
+                    </h2>
+                    <p class="chain-tagline">
+                        A Layer 1 that was post-quantum from genesis, not patched in later.
+                    </p>
+                    <p class="chain-status-row">
+                        <span id="chainLive" class="chain-live">connecting...</span>
+                        <code id="chainIdLabel">rougechain-mainnet-1</code>
+                    </p>
+                </div>
+
+                <section class="rougecoin-section">
+                    <h3>Live chain</h3>
+                    <div class="market-data">
+                        <div class="market-item">
+                            <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-chain"/></svg> Block height</span>
+                            <span class="market-value" id="chainHeight">--</span>
+                        </div>
+                        <div class="market-item">
+                            <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg> Finalized</span>
+                            <span class="market-value" id="chainFinalized">--</span>
+                        </div>
+                        <div class="market-item">
+                            <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg> Validators</span>
+                            <span class="market-value" id="chainValidators">--</span>
+                        </div>
+                        <div class="market-item">
+                            <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg> Peers</span>
+                            <span class="market-value" id="chainPeers">--</span>
+                        </div>
+                        <div class="market-item">
+                            <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg> Base fee</span>
+                            <span class="market-value" id="chainBaseFee">--</span>
+                        </div>
+                        <div class="market-item">
+                            <span class="market-label"><svg class="ico" aria-hidden="true"><use href="#i-droplet"/></svg> Fees burned</span>
+                            <span class="market-value" id="chainBurned">--</span>
+                        </div>
+                    </div>
+                    <p id="chainUpdated" class="market-updated"></p>
+                    <a class="market-explorer" target="_blank" rel="noopener noreferrer"
+                       href="https://rougechain.io/blockchain">Open the explorer &rarr;</a>
+                </section>
+
+                <section class="rougecoin-section">
+                    <h3>Post-quantum from genesis</h3>
+                    <p class="chain-why">
+                        Bitcoin, Ethereum and most chains sign with elliptic-curve keys, which a
+                        large enough quantum computer breaks. RougeChain started post-quantum,
+                        so there is nothing to migrate.
+                    </p>
+                    <ul class="chain-specs">
+                        <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
+                            Signatures <strong id="chainSignatures">--</strong></li>
+                        <li><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg>
+                            Key exchange <strong id="chainKeyExchange">--</strong></li>
+                        <li><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>
+                            WASM smart contracts</li>
+                        <li><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>
+                            <strong id="chainLicense">--</strong>, open source</li>
+                    </ul>
+                </section>
+
+                <section class="rougecoin-section">
+                    <h3>Ecosystem</h3>
+                    <!-- Rendered from ECOSYSTEM in js/data/site-config.js -->
+                    <div id="ecosystemGrid"></div>
+                </section>
+
+                <section class="rougecoin-section">
+                    <h3>Wallets &amp; docs</h3>
+                    <div class="rougecoin-links">
+                        <a href="https://apps.apple.com/us/app/qwalla/id6794071016" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
+                            <svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><span>Qwalla for iOS</span>
+                        </a>
+                        <a href="https://chromewebstore.google.com/detail/rougechain-wallet/ilkbgjgphhaolfdjkfefdfiifipmhakj" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
+                            <svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg><span>Browser extension</span>
+                        </a>
+                        <a href="https://docs.rougechain.io" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
+                            <svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>Documentation</span>
+                        </a>
+                        <a href="https://github.com/cyberdreadx/rougechain-node" target="_blank" rel="noopener noreferrer" class="rougecoin-link">
+                            <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg><span>rougechain-node</span>
+                        </a>
+                    </div>
+                </section>
             </div>
         </section>
 
