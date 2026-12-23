@@ -1223,7 +1223,7 @@ select {
     -webkit-line-clamp: 2;
     overflow: hidden;
 }
-.spot-cta { grid-column: 1 / -1; margin-top: 8px; width: 100%; }
+.spot-cta { grid-column: 1 / -1; box-sizing: border-box; margin-top: 8px; width: 100%; }
 .spot-in-next { animation: spot-in-next 0.35s cubic-bezier(.2, .8, .2, 1); }
 .spot-in-prev { animation: spot-in-prev 0.35s cubic-bezier(.2, .8, .2, 1); }
 @keyframes spot-in-next { from { opacity: 0; translate: 16px 0; } }

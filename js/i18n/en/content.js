@@ -68,6 +68,7 @@ export default {
 
     projects: {
         deadCircuit: 'Field magazine, issue 01: how to survive a robot apocalypse. Read it, or take the PDF.',
+        gltchRunnerGame: 'Cyberpunk action game: eleven days missing from your memory and a city to live in. Story, arena multiplayer and bots. Early Access on Windows; coming to Steam.',
         store: 'Games, merch and apps from RougeChain Technologies. Gltch Runner is in Early Access; merch and apps are on the way.',
         jarvis: 'DreadOS AI: a local AI assistant for Windows. Voice, any AI provider or a fully offline model, creator studio and a build workspace. Free download.',
         deadHarvest: 'Post-quantum horror survival. Playable in browser. (beta v0.1)',
@@ -88,6 +89,8 @@ export default {
     cta: {
         getIssue: 'Get issue 01',
         preview: 'Read a preview',
+        wishlist: 'Wishlist',
+        earlyAccess: 'Get Early Access',
         shop: 'Shop now',
         download: 'Download free',
         play: 'Play free',
@@ -108,6 +111,7 @@ export default {
     // One-line pitches for the rotating Spotlight on the home screen.
     spotlight: {
         deadCircuit: 'Your field guide to the robot apocalypse. Issue 01 is out.',
+        gltchRunnerGame: 'Cyberpunk action game, coming to Steam.',
         jarvis: 'A local AI assistant for Windows. Free download.',
         netrun: 'Breach the grid and earn SCRAP on RougeChain.',
         qwalla: 'Quantum-safe wallet and messenger, free on iOS.',

@@ -25,7 +25,7 @@ export const SITE = {
  * Links surfaced in the explorer, the terminal (`links`) and the RougeCoin panel.
  */
 export const LINKS = [
-    { id: 'youtube',   label: 'YouTube',      url: 'https://www.youtube.com/@cyberdread', img: 'assets/img/youtube-icon.png' },
+    { id: 'youtube',   label: 'YouTube',      url: 'https://www.youtube.com/@cyberdreadx', img: 'assets/img/youtube-icon.png' },
     { id: 'telegram',  label: 'Telegram',     url: 'https://t.me/rougecoinv3',            img: 'assets/img/telegram-icon.png' },
     { id: 'rougechain', label: 'rougechain.io', url: 'https://rougechain.io',             img: 'assets/img/rougechain-icon.png' },
     { id: 'rougecoin', label: 'rougecoin.io',  url: 'https://rougecoin.io',               img: 'assets/img/rougecoin-icon.png' },
@@ -142,6 +142,17 @@ export const PROJECTS = [
         spotlight: 1
     },
     {
+        // The game. Not to be confused with `gltchrunner` below, the AI studio.
+        id: 'gltchRunnerGame',
+        name: 'Gltch Runner',
+        url: 'https://store.steampowered.com/app/5861490/Gltch_Runner/',
+        icon: 'assets/img/game-gltch-runner.jpg',
+        status: 'game',
+        blurb: t('content.projects.gltchRunnerGame'),
+        actions: [cta('wishlist', { url: 'https://store.steampowered.com/app/5861490/Gltch_Runner/' }), cta('earlyAccess', { url: 'https://store.rougechain.io/gltch-runner' })],
+        spotlight: 2
+    },
+    {
         id: 'jarvis',
         name: 'JARVIS',
         url: 'https://cyberdreadx.github.io/jarvis-dreados/',
@@ -149,7 +160,7 @@ export const PROJECTS = [
         status: 'live',
         blurb: t('content.projects.jarvis'),
         actions: [cta('download', { url: 'https://cyberdreadx.github.io/jarvis-dreados/' })],
-        spotlight: 2
+        spotlight: 3
     },
     {
         id: 'netrun',
@@ -159,7 +170,7 @@ export const PROJECTS = [
         status: 'game',
         blurb: t('content.projects.netrun'),
         actions: [cta('jackIn', { open: 'netrun' })],
-        spotlight: 3
+        spotlight: 4
     },
     {
         id: 'store',
@@ -169,7 +180,7 @@ export const PROJECTS = [
         status: 'live',
         blurb: t('content.projects.store'),
         actions: [cta('shop', { url: 'https://store.rougechain.io/' })],
-        spotlight: 6
+        spotlight: 7
     },
     {
         id: 'deadHarvest',
@@ -179,7 +190,7 @@ export const PROJECTS = [
         status: 'game',
         blurb: t('content.projects.deadHarvest'),
         actions: [cta('play', { url: 'https://cyberdreadx.itch.io/dead-harvest-beta-v01' })],
-        spotlight: 7
+        spotlight: 8
     },
     {
         id: 'neonDead',
@@ -216,7 +227,7 @@ export const PROJECTS = [
         status: 'live',
         blurb: t('content.projects.qwalla'),
         actions: [cta('appStore', { url: 'https://apps.apple.com/us/app/qwalla/id6794071016' }), cta('website', { url: 'https://qwalla.io' })],
-        spotlight: 4
+        spotlight: 5
     },
     {
         id: 'xrge',
@@ -226,7 +237,7 @@ export const PROJECTS = [
         status: 'live',
         blurb: t('content.projects.xrge'),
         actions: [cta('buy', { url: 'https://rougechain.io/buy' }), cta('learn', { url: 'https://rougecoin.io' })],
-        spotlight: 5
+        spotlight: 6
     },
     {
         id: 'antireddit',
@@ -236,7 +247,7 @@ export const PROJECTS = [
         status: 'live',
         blurb: t('content.projects.antireddit'),
         actions: [cta('join', { url: 'https://antireddit.com' })],
-        spotlight: 8
+        spotlight: 9
     },
     {
         id: 'gltchrunner',
@@ -246,7 +257,7 @@ export const PROJECTS = [
         status: 'live',
         blurb: t('content.projects.gltchrunner'),
         actions: [cta('create', { url: 'https://gltchrunner.com' })],
-        spotlight: 9
+        spotlight: 10
     },
     {
         id: 'rougee',

@@ -1,10 +1,9 @@
 /**
  * Market module - live token data.
  *
- * DEXScreener is the primary source. It does not currently index the
- * XRGE/USDC pool on Base (thin liquidity, no recent volume), so when it
- * returns nothing we ask GeckoTerminal, which addresses pools directly and
- * does carry it. Whichever answered is reported back to the UI.
+ * DEXScreener is the primary source. It has dropped the XRGE/USDC pool on
+ * Base before (thin liquidity), so when it returns nothing we ask
+ * GeckoTerminal, which addresses pools directly. Whichever answered is reported back to the UI.
  *
  * Deliberately has no "simulated" fallback: if neither source has data we
  * say so rather than inventing a price, because a made-up number on a token
