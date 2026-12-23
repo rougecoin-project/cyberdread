@@ -1,7 +1,7 @@
 # {Dread_OS}
 
 A cyberpunk desktop environment that runs in the browser — the personal site
-for [cyberdread](https://www.youtube.com/@cyberdread).
+for [cyberdread](https://www.youtube.com/@cyberdreadx).
 
 Vanilla HTML, CSS and ES modules. No framework, no build step, no bundler.
 Open `index.html` and it runs.
