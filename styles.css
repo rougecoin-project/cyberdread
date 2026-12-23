@@ -2120,3 +2120,18 @@ body, html {
     flex-wrap: wrap;
     align-items: flex-start;
 }
+
+/* Gltch Runner's desktop icon uses the game's wide key art. A centre crop
+ * of a 460x215 banner lands on the middle of the wordmark, so bias the crop
+ * to the character on the right. The icon is an <a>, unlike the <button>
+ * icons around it, so it also needs the underline removed. */
+a.icon { text-decoration: none; }
+
+.icon-art {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    object-position: 100% 30%;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+}

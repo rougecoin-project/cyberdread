@@ -78,16 +78,16 @@ export const PROJECTS = [
     {
         name: 'RouGee',
         url: 'https://rougee.app',
-        sprite: 'photo',
+        icon: 'assets/img/rougee-icon.png',
         status: 'live',
-        blurb: 'Photo network. Posts signed on-chain, images on IPFS.'
+        blurb: 'An un-deplatformable photo network. No shadowbans, no disabled accounts.'
     },
     {
         name: 'qRougee',
         url: 'https://music.rougee.app',
-        icon: 'assets/img/music-icon.png',
+        icon: 'assets/img/qrougee-icon.png',
         status: 'live',
-        blurb: 'Music as NFTs. Artists keep their keys.'
+        blurb: 'Own your sound. Stream, collect and trade music NFTs; artists earn royalties on every sale.'
     },
     {
         name: 'Dread_OS',
@@ -177,8 +177,10 @@ export const ROUGECHAIN = {
 export const ECOSYSTEM = [
     { group: 'Use',         name: 'Messenger',    url: 'https://rougechain.io/messenger',  sprite: 'message', blurb: 'End-to-end encrypted chat' },
     { group: 'Use',         name: 'Mail',         url: 'https://rougechain.io/mail',       sprite: 'mail',    blurb: 'On-chain encrypted mail' },
-    { group: 'Use',         name: 'RouGee',       url: 'https://rougee.app',               sprite: 'photo',   blurb: 'Photo network, images on IPFS' },
-    { group: 'Use',         name: 'qRougee',      url: 'https://music.rougee.app',         sprite: 'note',    blurb: 'Music as NFTs' },
+    { group: 'Use',         name: 'RouGee',       url: 'https://rougee.app',               sprite: 'photo',   blurb: 'Un-deplatformable photo network' },
+    { group: 'Use',         name: 'qRougee',      url: 'https://music.rougee.app',         sprite: 'note',    blurb: 'Own your sound; music NFTs' },
+
+    { group: 'Play',        name: 'Gltch Runner', url: 'https://store.steampowered.com/app/5861490/Gltch_Runner/', sprite: 'gamepad', blurb: 'Cyberpunk action RPG, coming soon' },
 
     { group: 'Trade',       name: 'Swap',         url: 'https://rougechain.io/swap',       sprite: 'swap',    blurb: 'On-chain token swaps' },
     { group: 'Trade',       name: 'Pools',        url: 'https://rougechain.io/pools',      sprite: 'droplet', blurb: 'Provide liquidity' },
